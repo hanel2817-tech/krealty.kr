@@ -4,6 +4,8 @@
 
 
 
+
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -584,18 +586,18 @@ textarea{min-height:130px}
   </div>
 
   <div class="formsec">
-    <h4>2. 중개대상물 법정 표시사항</h4>
+    <h4>2. 중개대상물 법정 표시사항</h4><p style="color:#a33;font-size:13px;margin:0 0 12px">* 아래 10개 항목은 모두 필수입니다. 해당 사항이 없는 경우 실제 상황에 맞게 없음 또는 해당 없음 등을 입력해주세요.</p>
     <div class="formgrid">
-      <div class="field"><label>소재지</label><input id="sLocation" placeholder="경기도 평택시 고덕동 (공개용)"></div>
-      <div class="field"><label>면적 (전용 / 계약 ㎡)</label><input id="sArea" placeholder="전용 66.1㎡ / 계약 99.2㎡"></div>
-      <div class="field"><label>건축물 용도</label><input id="sUsage"></div>
-      <div class="field"><label>총 층수 / 해당 층</label><input id="sFloor"></div>
-      <div class="field"><label>사용승인일</label><input id="sApproval"></div>
-      <div class="field"><label>주차대수</label><input id="sParking"></div>
-      <div class="field"><label>관리비 및 포함 항목</label><input id="sMaint"></div>
-      <div class="field"><label>방향 (기준 포함)</label><input id="sDir"></div>
-      <div class="field"><label>입주가능일</label><input id="sMovein"></div>
-      <div class="field"><label>방 수 / 욕실 수</label><input id="sRooms"></div>
+      <div class="field"><label>소재지 <span style="color:#a33">*</span></label><input id="sLocation" required aria-required="true" placeholder="경기도 평택시 고덕동 (공개용)"></div>
+      <div class="field"><label>면적 (전용 / 계약 ㎡) <span style="color:#a33">*</span></label><input id="sArea" required aria-required="true" placeholder="전용 66.1㎡ / 계약 99.2㎡"></div>
+      <div class="field"><label>건축물 용도 <span style="color:#a33">*</span></label><input id="sUsage" required aria-required="true"></div>
+      <div class="field"><label>총 층수 / 해당 층 <span style="color:#a33">*</span></label><input id="sFloor" required aria-required="true"></div>
+      <div class="field"><label>사용승인일 <span style="color:#a33">*</span></label><input id="sApproval" required aria-required="true"></div>
+      <div class="field"><label>주차대수 <span style="color:#a33">*</span></label><input id="sParking" required aria-required="true"></div>
+      <div class="field"><label>관리비 및 포함 항목 <span style="color:#a33">*</span></label><input id="sMaint" required aria-required="true"></div>
+      <div class="field"><label>방향 (기준 포함) <span style="color:#a33">*</span></label><input id="sDir" required aria-required="true"></div>
+      <div class="field"><label>입주가능일 <span style="color:#a33">*</span></label><input id="sMovein" required aria-required="true"></div>
+      <div class="field"><label>방 수 / 욕실 수 <span style="color:#a33">*</span></label><input id="sRooms" required aria-required="true"></div>
     </div>
   </div>
 
@@ -1193,7 +1195,12 @@ el('saveBtn').onclick=async()=>{
   try{
     if(!privateReady)throw Error('비공개 정보 연결을 확인해주세요. SQL 적용 후 다시 로그인해주세요.');
     if(!el('fRegion').value)throw Error('지역 분류를 선택해주세요.');
-    if(!el('sFloor').value.trim())throw Error('총 층수 / 해당 층을 입력해주세요.');
+    const requiredSpecs={location:'소재지',area:'면적 (전용 / 계약 ㎡)',usage:'건축물 용도',floor:'총 층수 / 해당 층',approval:'사용승인일',parking:'주차대수',maint:'관리비 및 포함 항목',dir:'방향 (기준 포함)',movein:'입주가능일',rooms:'방 수 / 욕실 수'};
+    const missing=Object.entries(requiredSpecs).filter(([key])=>!el(specFields[key]).value.trim());
+    if(missing.length){
+      el(specFields[missing[0][0]]).focus();
+      throw Error('법정 표시사항 필수 입력: '+missing.map(([,label])=>label).join(', '));
+    }
     const resolvedAddress=await resolveAdminAddress();
     const photos=[...currentPhotos];
     const files=Array.from(el('fPhotoFiles').files || []);
@@ -1216,6 +1223,8 @@ el('saveBtn').onclick=async()=>{
       specs[key]=el(id).value.trim();
     });
 
+    const missingAtSave=Object.entries(requiredSpecs).filter(([key])=>!specs[key]);
+    if(missingAtSave.length)throw Error('법정 표시사항 필수 입력: '+missingAtSave.map(([,label])=>label).join(', '));
     specs.location=resolvedAddress.publicAddress;
     if(!specs.location || publicMapAddress(specs.location)!==specs.location)throw Error('공개용 법정동 주소를 확인해주세요.');
     const agent={
@@ -2011,7 +2020,7 @@ async function showPropertyMap(address,container,status){
   const roadContainer=section.querySelector('.kr-roadview');
   const publicAddress=publicMapAddress(address);
   const roadStatus=section.querySelector('.kr-road-status');
-  const noRoad=()=>{roadSection.hidden=false;roadContainer.hidden=true;roadStatus.textContent='현재 주변 로드뷰를 제공할 수 없습니다.';};
+  const noRoad=()=>{roadSection.hidden=false;roadContainer.hidden=true;roadStatus.textContent='동 중심 반경 200m 이내에 제공 가능한 로드뷰가 없습니다.';};
   const fail=()=>{container.hidden=true;roadSection.hidden=true;status.textContent='동 단위 위치가 아직 확인되지 않았습니다. 담당자에게 문의해주세요.';};
   if(!publicAddress){fail();return;}
   try{
@@ -2030,7 +2039,7 @@ async function showPropertyMap(address,container,status){
       status.textContent='동 단위의 대략적인 위치입니다. 정확한 위치는 담당자에게 문의해주세요.';
       try{
         const client=new k.maps.RoadviewClient();
-        client.getNearestPanoId(position,500,panoId=>{
+        client.getNearestPanoId(position,200,panoId=>{
           if(!roadContainer.isConnected)return;
           if(!panoId){noRoad();return;}
           try{
@@ -2066,7 +2075,7 @@ function buildMapSection(x){
     <div class="kr-road-section" hidden>
       <h3>주변 상권 로드뷰</h3>
       <div class="kr-roadview" style="width:100%;height:clamp(240px,45vw,320px);border:1px solid #ddd;border-radius:5px;overflow:hidden"></div>
-      <p class="map-status kr-road-status">주변 상권 참고용 로드뷰입니다. 실제 매물 위치와 다를 수 있습니다.</p>
+      <p class="map-status kr-road-status">동 중심 반경 200m 이내에서 검색한 주변 상권 로드뷰입니다. 실제 매물 위치와 다를 수 있습니다.</p>
     </div>`;
   return section;
 }
