@@ -3,6 +3,7 @@
 
 
 
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -360,7 +361,7 @@ textarea{min-height:130px}
     <p>원하는 조건의 상가를 찾아보세요.</p>
   </div>
 
-  <div class="searchbox">
+  <div style="display:flex;gap:8px;align-items:center;margin:0 0 12px"><label for="qRegion">지역별 매물</label><select id="qRegion" style="padding:10px;flex:1"><option>전체</option><option>서정리</option><option>고덕</option><option>송탄</option><option>기타</option></select></div><div class="searchbox">
     <div class="searchgrid">
       <div>
         <label>매물번호 / 제목</label>
@@ -543,7 +544,7 @@ textarea{min-height:130px}
           <option>권리금 양도양수</option>
         </select>
       </div>
-      <div class="field full">
+      <div class="field"><label>지역 분류</label><select id="fRegion"><option value="">선택해주세요</option><option>서정리</option><option>고덕</option><option>송탄</option><option>기타</option></select></div><div class="field full"><label>관리자 메모 (비공개)</label><textarea id="fAdminMemo" rows="4" placeholder="예: 유부초밥 운영 중, 권리금 협의"></textarea></div><div class="field full">
         <label>매물 제목 *</label>
         <input id="fTitle" placeholder="예: 고덕 중심상권 1층 코너 상가">
       </div>
@@ -615,7 +616,7 @@ textarea{min-height:130px}
   </div>
 
   <h4>등록된 매물 관리</h4>
-  <input id="adminSearch" placeholder="매물번호 또는 제목 검색">
+  <input id="adminSearch" placeholder="매물번호 / 제목 / 지역 / 실제 주소 / 관리자 메모 검색">
   <div id="adminListings"></div>
 </div>
 
@@ -662,6 +663,8 @@ const el = id => document.getElementById(id);
 
 let items = [];
 let currentUser = null;
+let privateRecords=new Map();
+let privateReady=false;
 let editingId = null;
 let currentPhotos = [];
 let currentAgentPhoto = '';
@@ -802,6 +805,15 @@ async function fetchProperties(){
     };
   });
 
+  privateRecords.clear(); privateReady=false;
+  const uid=currentUser?.id;
+  if(uid){
+    const {data:records,error:privateError}=await supabase.from('kr_private_addresses').select('property_id,address,admin_memo');
+    if(currentUser?.id===uid){
+      if(privateError)setStatus('비공개 정보 조회 실패: '+privateError.message,true);
+      else {privateRecords=new Map((records||[]).map(v=>[String(v.property_id),v]));privateReady=true;}
+    }
+  }
   renderPublic();
   renderAdminList();
 }
@@ -821,9 +833,10 @@ function renderPublic(){
   const keyword = el('qNumber').value.trim().toLowerCase();
 
   const shown = items.filter(x=>{
+    if(el('qRegion').value!=='전체' && (x.region_group||'기타')!==el('qRegion').value)return false;
     if(filter!=='전체' && x.type!==filter)return false;
 
-    const text = `${x.property_no || ''} ${x.title || ''} ${x.meta || ''}`.toLowerCase();
+    const text = `${x.property_no || ''} ${x.title || ''} ${x.meta || ''} ${x.region_group||'기타'} ${publicMapAddress(x.specs.location)}`.toLowerCase();
     if(keyword && !text.includes(keyword))return false;
 
     return inRange(getDeposit(x),'qDepositMin','qDepositMax') &&
@@ -842,7 +855,7 @@ function renderPublic(){
           ${x.photos.length ? `<span class="pbadge">사진 ${x.photos.length}장</span>` : ''}
         </div>
         <div class="cardbody">
-          <span class="tag">${safe(x.type)}</span>
+          <span class="tag">${safe(x.region_group||'기타')} · ${safe(x.type)}</span>
           <h3>${safe(x.title)}</h3>
           <div class="meta">${safe(x.meta || publicMapAddress(x.specs.location) || '')}</div>
           <div class="price">${safe(displayPrice(x))}</div>
@@ -989,6 +1002,7 @@ document.addEventListener('keydown',e=>{
 });
 
 el('searchBtn').onclick = renderPublic;
+el('qRegion').onchange=renderPublic;
 
 el('qNumber').onkeydown = e=>{
   if(e.key==='Enter')renderPublic();
@@ -997,6 +1011,7 @@ el('qNumber').onkeydown = e=>{
 el('resetBtn').onclick = ()=>{
   ['qNumber','qDepositMin','qDepositMax','qRentMin','qRentMax','qAreaMin','qAreaMax']
     .forEach(id=>el(id).value='');
+  el('qRegion').value='전체';
   filter='전체';
   document.querySelectorAll('.filter').forEach(b=>{
     b.classList.toggle('active',b.dataset.filter==='전체');
@@ -1051,6 +1066,7 @@ function updateAuthUI(){
   if(currentUser){
     el('loggedUserText').textContent=`관리자 로그인 중: ${currentUser.email}`;
   }else{
+    privateRecords.clear();privateReady=false;el('adminListings').replaceChildren();el('adminSearch').value='';
     clearForm();
   }
   renderAdminList();
@@ -1175,6 +1191,9 @@ el('saveBtn').onclick=async()=>{
   el('saveBtn').disabled=true;
 
   try{
+    if(!privateReady)throw Error('비공개 정보 연결을 확인해주세요. SQL 적용 후 다시 로그인해주세요.');
+    if(!el('fRegion').value)throw Error('지역 분류를 선택해주세요.');
+    if(!el('sFloor').value.trim())throw Error('총 층수 / 해당 층을 입력해주세요.');
     const resolvedAddress=await resolveAdminAddress();
     const photos=[...currentPhotos];
     const files=Array.from(el('fPhotoFiles').files || []);
@@ -1198,7 +1217,7 @@ el('saveBtn').onclick=async()=>{
     });
 
     specs.location=resolvedAddress.publicAddress;
-    if(!publicMapAddress(specs.location)||!specs.floor){throw Error('공개 소재지는 동·읍·면·리까지만, 층수도 입력해주세요.');}
+    if(!specs.location || publicMapAddress(specs.location)!==specs.location)throw Error('공개용 법정동 주소를 확인해주세요.');
     const agent={
       name:el('aName').value.trim(),
       phone:el('aPhone').value.trim(),
@@ -1216,6 +1235,7 @@ el('saveBtn').onclick=async()=>{
     }
 
     const payload={
+      region_group:el('fRegion').value,
       type:el('fType').value,
       title,
       meta:el('fMeta').value.trim(),
@@ -1236,7 +1256,8 @@ el('saveBtn').onclick=async()=>{
 
     if(result.error)throw result.error;
     const privateAddress=resolvedAddress.privateAddress;
-    const privateResult=privateAddress?await supabase.from('kr_private_addresses').upsert({property_id:String(result.data.id),address:privateAddress}):await supabase.from('kr_private_addresses').delete().eq('property_id',String(result.data.id));
+    editingId=result.data.id;currentPhotos=photos;currentAgentPhoto=agentPhoto;el('fPhotoFiles').value='';el('aPhotoFile').value='';
+    const privateResult=await supabase.from('kr_private_addresses').upsert({property_id:String(result.data.id),address:privateAddress,admin_memo:el('fAdminMemo').value.trim()});
     if(privateResult.error)throw Error('공개 매물은 저장되었으나 비공개 주소 저장 실패: '+privateResult.error.message);
 
     setStatus(`저장 완료! 매물번호: ${result.data.property_no || '미부여'}`);
@@ -1259,7 +1280,7 @@ function renderAdminList(){
   const q=el('adminSearch').value.trim().toLowerCase();
 
   const list=items.filter(x=>
-    `${x.property_no || ''} ${x.title || ''}`.toLowerCase().includes(q)
+    `${x.property_no || ''} ${x.title || ''} ${x.region_group||'기타'} ${publicMapAddress(x.specs.location)} ${privateRecords.get(String(x.id))?.address||''} ${privateRecords.get(String(x.id))?.admin_memo||''}`.toLowerCase().includes(q)
   );
 
   el('adminListings').innerHTML=list.length
@@ -1268,7 +1289,7 @@ function renderAdminList(){
         <div>
           <strong>${safe(x.property_no || '미부여')}</strong><br>
           ${safe(x.title)}<br>
-          <span class="meta">${safe(displayPrice(x))}</span>
+          <span class="meta">${safe(displayPrice(x))} · ${safe(x.region_group||'기타')}</span><br><span class="meta" style="white-space:pre-wrap">${safe(privateRecords.get(String(x.id))?.admin_memo||'')}</span>
         </div>
         <div>
           <button data-edit="${safe(x.id)}">수정</button>
@@ -1946,7 +1967,7 @@ function loadKakaoMapSDK(){
 
 function publicMapAddress(value){
   const text=String(value||'').trim().replace(/\s+/g,' ');
-  const match=text.match(/^([가-힣]+(?: [가-힣0-9]+)*? [가-힣][가-힣0-9]*[동읍면리])(?:$| (?=\d|산\s*\d))/);
+  const match=text.match(/^([가-힣]+(?: [가-힣0-9]+)*? [가-힣0-9]*[동읍면리])(?:$| (?=\d|산\s*\d))/);
   return match ? match[1] : '';
 }
 
@@ -2557,9 +2578,11 @@ el('krAddressSearch').onclick=async()=>{
     }}).open({q:query,autoClose:true});
   }catch(error){setStatus('주소 검색 실패. 직접 입력할 수 있습니다.',true);}
 };
-const originalClear=clearForm;clearForm=function(){originalClear();selectedRegion='';selectedBase='';el('krAddressDetail').value='';el('krPublicPreview').textContent='저장 시 자동 확인';};
+const originalClear=clearForm;clearForm=function(){originalClear();el('fRegion').value='';el('fAdminMemo').value='';selectedRegion='';selectedBase='';el('krAddressDetail').value='';el('krPublicPreview').textContent='저장 시 자동 확인';};
 const originalEdit=editProperty;editProperty=async function(id){
   originalEdit(id);
+  el('fRegion').value=items.find(x=>String(x.id)===String(id))?.region_group||'기타';
+  el('fAdminMemo').value=privateRecords.get(String(id))?.admin_memo||'';
   loadPostcode().catch(()=>{});
   const old=el('sLocation').value.trim();
   selectedRegion='';selectedBase='';el('krAddressDetail').value='';
