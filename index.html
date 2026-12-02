@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>케이부동산 | 평택·고덕 상가 전문</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard','Malgun Gothic',sans-serif;color:#202b3c;background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px;color:#142b49}
+.logo span{color:#b69a68}
+nav{display:flex;gap:30px;font-size:14px;font-weight:600}
+nav a:hover{color:#b69a68}
+.hero{background:linear-gradient(120deg,#142b49,#263f5e);color:white;padding:100px 8% 90px}
+.hero small{color:#d4bd91;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.35;margin:20px 0}
+.hero p{color:#d5dce5;font-size:17px}
+.hero button{margin-top:30px;padding:15px 30px;background:#b69a68;color:white;border:0;border-radius:3px;font-size:15px;cursor:pointer}
+.section{padding:75px 8%;max-width:1400px;margin:auto}
+.eyebrow{color:#a78a58;font-size:12px;letter-spacing:3px;font-weight:bold}
+h2{font-size:30px;margin:10px 0 12px;color:#172d49}
+.desc{color:#788391}
+.search{display:flex;gap:10px;margin:30px 0;flex-wrap:wrap}
+.search input,.search select{padding:14px;border:1px solid #dce1e7;border-radius:4px;font-size:14px;min-width:180px}
+.search button{background:#172d49;color:white;border:0;padding:14px 25px;border-radius:4px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.card{border:1px solid #e7e9ed;border-radius:5px;overflow:hidden}
+.card-image{height:180px;background:linear-gradient(135deg,#e5e9ed,#cbd4df);display:flex;align-items:center;justify-content:center;color:#65758a;font-size:14px}
+.card-content{padding:22px}
+.tag{display:inline-block;background:#f3efe7;color:#987849;padding:5px 10px;font-size:12px}
+.card h3{font-size:19px;margin:12px 0}
+.card p{color:#7c8794;font-size:14px}
+.card strong{display:block;color:#172d49;font-size:17px;margin-top:15px}
+.empty{padding:40px;text-align:center;background:#f7f8fa;color:#788391;grid-column:1/-1}
+.features{background:#f6f7f9}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px}
+.feature{background:white;padding:28px;border:1px solid #e9ebef}
+.feature b{font-size:18px;color:#172d49}
+.feature p{font-size:14px;color:#788391;margin-top:8px}
+.contact{background:#172d49;color:white;text-align:center;padding:65px 20px}
+.contact h2{color:white}
+.contact p{color:#d5dce5;margin:12px}
+.contact a{display:inline-block;margin-top:20px;padding:13px 28px;background:#b69a68;border-radius:3px}
+footer{background:#101f33;color:#aab5c2;padding:30px 8%;font-size:13px}
+@media(max-width:750px){
+ header{padding:0 5%;height:70px}
+ nav{gap:12px;font-size:12px}
+ .hero{padding:70px 6%}
+ .section{padding:55px 6%}
+ .cards,.feature-grid{grid-template-columns:1fr}
+ .search input,.search select{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#">K<span>.</span> REALTY</a>
+ <nav>
+  <a href="#about">소개</a>
+  <a href="#listings">상가 매물</a>
+  <a href="#contact">상담 문의</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <small>PREMIUM COMMERCIAL REAL ESTATE</small>
+ <h1>평택·고덕 상가의 가치를<br>가장 잘 아는 부동산</h1>
+ <p>좋은 자리, 정확한 정보, 믿을 수 있는 중개<br>케이(K)부동산이 함께하겠습니다.</p>
+ <button onclick="document.querySelector('#listings').scrollIntoView({behavior:'smooth'})">상가 매물 보기 →</button>
+</section>
+
+<section class="section" id="listings">
+ <div class="eyebrow">PROPERTY LISTINGS</div>
+ <h2>추천 상가 매물</h2>
+ <p class="desc">평택·고덕 지역의 다양한 상가 매물을 확인하세요.</p>
+ <div class="search">
+  <input id="keyword" placeholder="지역 또는 매물명 검색">
+  <select id="type">
+   <option value="">전체 업종</option>
+   <option>음식점</option><option>카페</option><option>사무실</option><option>기타 상가</option>
+  </select>
+  <button onclick="searchListings()">매물 검색</button>
+ </div>
+ <div class="cards" id="cards">
+  <div class="empty">현재 홈페이지에 등록된 매물이 없습니다.<br>매물 정보를 준비 중입니다.</div>
+ </div>
+</section>
+
+<section class="features" id="about">
+ <div class="section">
+  <div class="eyebrow">WHY K REALTY</div>
+  <h2>케이부동산을 선택하는 이유</h2>
+  <p class="desc">지역을 이해하고 고객의 조건에 맞는 상가를 찾습니다.</p>
+  <div class="feature-grid">
+   <div class="feature"><b>01. 지역 전문성</b><p>평택·고덕 상권을 중심으로 꼼꼼하게 안내합니다.</p></div>
+   <div class="feature"><b>02. 정확한 매물 정보</b><p>임대 조건과 공간의 특징을 정확하게 전달합니다.</p></div>
+   <div class="feature"><b>03. 맞춤형 중개</b><p>고객의 예산과 희망 업종에 맞춰 상담합니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="eyebrow">CONTACT US</div>
+ <h2>좋은 상가를 찾고 계신가요?</h2>
+ <p>케이(K)부동산에 문의해 주세요.</p>
+ <p>전화번호와 카카오톡 상담 링크는 추후 등록할 수 있습니다.</p>
+ <a href="mailto:">상담 문의하기</a>
+</section>
+
+<footer>
+ <b>K REALTY | 케이부동산</b><br>
+ 평택·고덕 상가 전문 부동산<br>
+ 사업자 정보 및 사무소 주소는 추후 입력해 주세요.
+</footer>
+
+<script>
+function searchListings(){
+ const keyword=document.getElementById('keyword').value.trim();
+ const type=document.getElementById('type').value;
+ const cards=document.getElementById('cards');
+ cards.innerHTML='<div class="empty">현재 등록된 매물이 없습니다.<br>매물 정보 등록 후 검색할 수 있습니다.</div>';
+}
+</script>
+</body>
+</html>
