@@ -296,8 +296,8 @@ textarea{min-height:130px}
 <section class="hero">
 <div class="wrap">
   <div class="eyebrow">COMMERCIAL REAL ESTATE · PYEONGTAEK & GODEOK</div>
-  <h1>공간의 가치를 읽고<br>좋은 기회를 연결합니다.</h1>
-  <p>평택·고덕 상가 임대와 매매, 권리금 양도양수까지<br>
+  <h1>평택·고덕·서정리·송탄 전문<br>성공적인 창업의 시작을 함께합니다.</h1>
+  <p>평택 상가 임대와 매매, 권리금 양도양수까지<br>
   현장을 이해하는 꼼꼼한 중개 상담을 약속합니다.</p>
   <div class="actions">
     <a class="btn gold" href="#listings">추천 매물 보기</a>
@@ -1377,10 +1377,7 @@ const credSection = document.querySelector('.cred');
 
 main.prepend(listingsSection);
 
-if(heroSection && credSection){
-  el('blog').after(heroSection,credSection);
-}
-
+main.prepend(heroSection, credSection, listingsSection);
 /* 추가 디자인 */
 
 const extraStyle = document.createElement('style');
@@ -2358,6 +2355,149 @@ document.addEventListener(
 
   }
 );
+
+/* PC 및 모바일 슬림형 배너 최적화 */
+
+const compactHeroStyle = document.createElement('style');
+
+compactHeroStyle.textContent = `
+.hero{
+  padding:48px 0;
+}
+
+.hero h1{
+  font-size:clamp(26px,3.5vw,42px);
+  line-height:1.35;
+  margin:12px 0;
+  letter-spacing:-.05em;
+}
+
+.hero p{
+  font-size:14px;
+  margin:8px 0;
+}
+
+.hero .actions{
+  margin-top:18px;
+}
+
+.cred{
+  padding:12px 0;
+}
+
+#listings{
+  padding-top:28px;
+}
+
+@media(max-width:760px){
+
+  .nav{
+    min-height:56px;
+  }
+
+  .hero{
+    padding:24px 0;
+  }
+
+  .hero .eyebrow{
+    font-size:8px;
+    letter-spacing:.1em;
+  }
+
+  .hero h1{
+    font-size:22px;
+    line-height:1.4;
+    margin:10px 0;
+    word-break:keep-all;
+  }
+
+  .hero p{
+    font-size:11px;
+    line-height:1.6;
+    margin:6px 0;
+    word-break:keep-all;
+  }
+
+  .hero .actions{
+    margin-top:12px;
+    gap:7px;
+  }
+
+  .hero .btn{
+    padding:8px 12px;
+    font-size:11px;
+  }
+
+  .cred{
+    display:none;
+  }
+
+  #listings{
+    padding-top:18px;
+  }
+
+  #listings .head{
+    margin-bottom:12px;
+  }
+
+  #listings .head h2{
+    font-size:24px;
+    margin:3px 0;
+  }
+
+  #listings .head p{
+    display:none;
+  }
+
+  .searchbox{
+    padding:10px;
+    margin-bottom:12px;
+  }
+
+  .searchgrid{
+    gap:7px;
+  }
+
+  .searchbox label{
+    font-size:10px;
+    margin-bottom:3px;
+  }
+
+  .searchbox input{
+    padding:7px;
+    font-size:11px;
+  }
+
+  .searchactions{
+    margin-top:8px;
+  }
+
+  .searchactions button{
+    padding:7px 12px;
+  }
+
+  .filters{
+    gap:5px;
+    margin-bottom:8px;
+  }
+
+  .filter{
+    padding:6px 8px;
+    font-size:10px;
+  }
+
+  .photo{
+    height:145px;
+  }
+
+  #resultCount{
+    margin:5px 0 8px;
+  }
+
+}
+`;
+
+document.head.appendChild(compactHeroStyle);
 
 init();
 
