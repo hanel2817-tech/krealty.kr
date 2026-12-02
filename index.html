@@ -1,569 +1,1366 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="케이(K)부동산 공인중개사사무소 - 평택·고덕 상가 임대, 매매 전문">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="케이(K)부동산 공인중개사사무소 - 평택 고덕 상가 임대 매매 전문">
 <title>케이(K)부동산 | 평택·고덕 상가 전문</title>
+
 <style>
-:root{--g:#142a23;--g2:#203c32;--gold:#b99a68;--cream:#f6f4ef;--ink:#202923;--muted:#758078;--line:#e5e3dc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:20px;font-weight:850;letter-spacing:-.06em}.logo small{display:block;font-size:9px;letter-spacing:.22em;color:var(--gold)}.links{display:flex;gap:26px;font-size:13px;color:#59645d}.navbtn{background:var(--g);color:#fff;padding:11px 17px;font-size:12px}
-.hero{background:linear-gradient(100deg,#10241def,#10241d99),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85') center/cover;color:#fff;padding:105px 0}.eyebrow,.kicker{font-size:10px;letter-spacing:.23em;color:var(--gold);font-weight:850}.eyebrow{color:#d5bd92}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.2;letter-spacing:-.06em;margin:20px 0}.hero p{color:#d9e0db}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.btn{padding:13px 20px;border:1px solid #ffffff80;font-size:13px}.btn.gold{background:var(--gold);color:#16281f;border-color:var(--gold);font-weight:800}
-.cred{background:var(--cream);padding:20px 0}.credgrid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.cred strong{display:block;font-size:14px}.cred span{font-size:11px;color:var(--muted)}
-section{padding:72px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.head h2{font-size:31px;letter-spacing:-.06em;margin:7px 0 0}.head p{font-size:12px;color:var(--muted);margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{background:white;border:1px solid var(--line);padding:8px 14px;font-size:12px;cursor:pointer}.filter.active{background:var(--g);color:white;border-color:var(--g)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid var(--line);background:white;display:flex;flex-direction:column}
-.photo{position:relative;height:215px;background:#e9e7e0;display:flex;align-items:center;justify-content:center;color:#879088;font-size:12px;overflow:hidden;user-select:none}
-.photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.pnav{position:absolute;top:50%;transform:translateY(-50%);background:#10241dcc;color:#fff;border:0;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
-.pnav.prev{left:8px}.pnav.next{right:8px}
-.pbadge{position:absolute;right:8px;bottom:8px;background:#10241dcc;color:#fff;font-size:10px;padding:2px 8px;border-radius:99px}
-.cardbody{padding:18px;flex:1;display:flex;flex-direction:column}.tag{align-self:flex-start;font-size:10px;color:#8c7147;border:1px solid #d9c9a9;padding:3px 8px}.card h3{font-size:17px;margin:10px 0 4px}.meta{font-size:11px;color:var(--muted)}.price{font-size:16px;font-weight:850;margin-top:10px;color:var(--g)}.premium{font-size:11px;color:#59645d;margin-top:2px}
-.spectable{width:100%;border-collapse:collapse;margin-top:12px;font-size:11px;background:#faf9f6}
-.spectable th,.spectable td{border:1px solid #e6e3da;padding:6px 8px;text-align:left;vertical-align:top}
-.spectable th{width:34%;background:#f2efe7;color:#3d4942;font-weight:700}
-.spectable td{color:#222b26;word-break:keep-all}
-.desc{font-size:12px;color:#4a544e;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);white-space:pre-line;flex:1}
-.agentcard{margin-top:14px;padding:10px 12px;background:#f6f4ef;border:1px solid #e5e1d6;display:flex;align-items:center;gap:10px}
-.agentavatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#d8d4c8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#59645d;font-weight:800;overflow:hidden}
+:root{
+  --g:#142a23;
+  --g2:#203c32;
+  --gold:#b99a68;
+  --cream:#f6f4ef;
+  --ink:#202923;
+  --muted:#758078;
+  --line:#e5e3dc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;
+  line-height:1.65;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#ffffffed;
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:76px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo{font-size:20px;font-weight:850;letter-spacing:-.06em}
+.logo small{
+  display:block;font-size:9px;
+  letter-spacing:.22em;color:var(--gold);
+}
+.links{display:flex;gap:26px;font-size:13px;color:#59645d}
+.navbtn,.adminbtn{
+  background:var(--g);color:white;
+  padding:11px 17px;border:0;font-size:12px;
+}
+.hero{
+  background:linear-gradient(100deg,#10241def,#10241d99),
+  url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85') center/cover;
+  color:white;padding:95px 0;
+}
+.eyebrow,.kicker{
+  font-size:10px;letter-spacing:.23em;
+  color:var(--gold);font-weight:850;
+}
+.hero h1{
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.2;letter-spacing:-.06em;margin:20px 0;
+}
+.hero p{color:#d9e0db}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:13px 20px;border:1px solid #ffffff80;font-size:13px}
+.btn.gold{background:var(--gold);color:var(--g);font-weight:800}
+.cred{background:var(--cream);padding:20px 0}
+.credgrid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.cred strong{display:block;font-size:14px}
+.cred span{font-size:11px;color:var(--muted)}
+section{padding:65px 0;scroll-margin-top:80px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.head h2{font-size:31px;letter-spacing:-.06em;margin:7px 0 0}
+.head p{font-size:12px;color:var(--muted);margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter{background:white;border:1px solid var(--line);padding:9px 14px;font-size:12px}
+.filter.active{background:var(--g);color:white}
+.searchbox{
+  background:var(--cream);
+  border:1px solid var(--line);
+  padding:20px;margin-bottom:24px;
+}
+.searchgrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.searchbox label,.field label{
+  display:block;font-size:12px;
+  font-weight:750;margin-bottom:6px;
+}
+input,select,textarea{
+  width:100%;padding:11px;
+  border:1px solid var(--line);
+  background:white;min-width:0;
+}
+.range{display:flex;align-items:center;gap:5px}
+.range input{width:50%}
+.searchactions{display:flex;gap:8px;margin-top:15px}
+.light{background:#e8e6df!important;color:var(--ink)!important}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  border:1px solid var(--line);
+  background:white;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  overflow:hidden;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 25px #00000012}
+.photo{
+  position:relative;height:230px;
+  background:#e9e7e0;display:flex;
+  align-items:center;justify-content:center;
+  color:var(--muted);overflow:hidden;
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+.number{
+  position:absolute;top:12px;left:12px;
+  background:#142a23e8;color:white;
+  padding:5px 10px;font-size:11px;
+}
+.pbadge{
+  position:absolute;bottom:10px;right:10px;
+  background:#142a23d9;color:white;
+  padding:3px 8px;font-size:11px;
+}
+.cardbody{padding:18px}
+.tag{
+  display:inline-block;font-size:10px;
+  color:#8c7147;border:1px solid #d9c9a9;
+  padding:3px 8px;
+}
+.card h3{font-size:17px;margin:10px 0 4px}
+.meta{font-size:12px;color:var(--muted)}
+.price{font-size:21px;font-weight:850;color:var(--g);margin-top:10px}
+.premium{font-size:12px;color:var(--muted)}
+.detailbtn{
+  display:block;width:100%;margin-top:15px;
+  padding:11px;background:var(--g);
+  color:white;border:0;font-size:12px;
+}
+.empty{
+  grid-column:1/-1;padding:34px;text-align:center;
+  border:1px dashed var(--line);color:var(--muted);
+}
+.about,.blog{background:var(--cream)}
+.aboutgrid,.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.visual{
+  min-height:300px;background:linear-gradient(145deg,#29463a,#11271f);
+  color:#e9dfcc;padding:36px;display:flex;
+  flex-direction:column;justify-content:space-between;
+}
+.visual strong{font-size:30px;line-height:1.35}
+.brokerbox{
+  background:white;border:1px solid var(--line);
+  padding:16px;margin-top:15px;font-size:12px;
+}
+.aboutcopy h2{font-size:30px;line-height:1.3}
+.aboutcopy p{font-size:14px;color:var(--muted)}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.point{border-top:1px solid #d4d0c5;padding-top:10px;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{border-top:2px solid var(--gold);padding-top:13px}
+.step b{color:var(--gold);font-size:11px}
+.step strong{display:block;margin:8px 0}
+.step p{font-size:12px;color:var(--muted)}
+.contact{background:var(--g);color:white}
+.contactbox{border:1px solid #53645a;padding:24px}
+.info{padding:12px 0;border-bottom:1px solid #43574c;font-size:13px}
+.info span{display:block;color:#aab9af;font-size:10px}
+.contactactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.contactactions a{background:var(--gold);color:var(--g);padding:11px 16px;font-size:12px;font-weight:800}
+footer{background:#10221b;color:#b8c4bc;padding:32px 0;font-size:11px;border-top:2px solid var(--gold)}
+.admin{background:#f1efe9}
+.admin details{background:white;border:1px solid var(--line);padding:20px}
+.admin summary{cursor:pointer;font-weight:800;color:var(--g)}
+.adminnote{font-size:12px;background:#eef7f1;padding:12px;margin:15px 0}
+.authbox{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.formsec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.formsec h4{margin:0 0 12px;color:var(--g)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+textarea{min-height:130px}
+.adminitem{
+  border-top:1px solid var(--line);padding:14px 0;
+  display:flex;justify-content:space-between;gap:10px;
+  align-items:center;font-size:12px;
+}
+.adminitem button{border:1px solid var(--line);background:white;padding:7px 12px}
+.statusmsg{font-size:13px;font-weight:700;margin-top:12px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumb{position:relative;width:80px;height:80px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;right:2px;top:2px;background:#000b;color:white;border:0}
+.modal{
+  position:fixed;inset:0;background:#000b;
+  z-index:50;padding:20px;
+  display:flex;align-items:center;justify-content:center;
+}
+.detailpanel{
+  background:white;width:min(850px,100%);
+  max-height:92vh;overflow:auto;
+  position:relative;border-radius:5px;
+}
+.detailcontent{padding:26px}
+.closebtn{
+  position:sticky;top:0;float:right;
+  background:var(--g);color:white;
+  border:0;padding:12px 18px;z-index:2;
+}
+.detailphoto{
+  position:relative;height:380px;background:#e9e7e0;
+  display:flex;align-items:center;justify-content:center;
+}
+.detailphoto img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.pnav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  border:0;background:#142a23dc;color:white;
+  width:38px;height:38px;border-radius:50%;font-size:22px;
+}
+.prev{left:10px}.next{right:10px}
+.spectable{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px}
+.spectable th,.spectable td{border:1px solid var(--line);padding:10px;text-align:left}
+.spectable th{width:32%;background:var(--cream)}
+.desc{white-space:pre-wrap;font-size:14px;line-height:1.9}
+.agentcard{
+  background:var(--cream);padding:16px;
+  display:flex;align-items:center;gap:12px;margin-top:20px;
+}
+.agentavatar{
+  width:60px;height:60px;border-radius:50%;
+  background:#ddd;overflow:hidden;flex-shrink:0;
+}
 .agentavatar img{width:100%;height:100%;object-fit:cover}
-.agentinfo{flex:1;min-width:0;font-size:11px;line-height:1.4}
-.agentinfo strong{display:block;font-size:12px;color:var(--g)}
-.agentinfo span{color:var(--muted)}
-.agentcall{background:var(--g);color:#fff;font-size:10px;padding:6px 10px;white-space:nowrap;font-weight:700}
-.empty{grid-column:1/-1;padding:34px;text-align:center;border:1px dashed var(--line);color:var(--muted);font-size:13px}
-.about{background:var(--cream)}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.visual{min-height:340px;background:linear-gradient(145deg,#29463a,#11271f);color:#e9dfcc;padding:36px;display:flex;flex-direction:column;justify-content:space-between}.visual strong{font-size:30px;line-height:1.35}.brokerbox{margin-top:18px;padding:16px;background:#fff;border:1px solid #dcd8cc;font-size:12px;line-height:1.75}.brokerbox strong{color:var(--g)}
-.aboutcopy h2{font-size:31px;line-height:1.3;letter-spacing:-.05em}.aboutcopy p{font-size:13px;color:var(--muted)}.points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.point{border-top:1px solid #d4d0c5;padding-top:10px;font-size:12px;font-weight:750}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{border-top:2px solid var(--gold);padding-top:13px}.step b{color:var(--gold);font-size:11px}.step strong{display:block;margin:8px 0}.step p{font-size:12px;color:var(--muted);margin:0}
-.contact{background:var(--g);color:#fff}.contact .head p,.contactgrid p{color:#c2cec6}.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.contactgrid h2{font-size:33px;line-height:1.3}.contactbox{border:1px solid #53645a;padding:24px}.info{padding:12px 0;border-bottom:1px solid #43574c;font-size:13px}.info span{display:block;color:#aab9af;font-size:9px;letter-spacing:.15em}.contactactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.contactactions a{background:var(--gold);color:#16281f;padding:11px 16px;font-size:12px;font-weight:800}
-footer{background:#10221b;color:#b8c4bc;padding:32px 0;font-size:11px;line-height:1.8;border-top:2px solid var(--gold)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}.foot strong{color:#fff}
-.admin{background:#f1efe9}.admin details{background:#fff;border:1px solid var(--line);padding:20px}.admin summary{cursor:pointer;font-weight:800;color:var(--g)}.adminnote{font-size:11px;color:#2b543e;background:#eef7f1;padding:11px;margin:15px 0}.authbox{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:14px 0;align-items:end}.formsec{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.formsec h4{margin:0 0 10px;font-size:13px;color:var(--g)}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:11px;font-weight:750;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);padding:10px;font-size:12px;background:white}.field textarea{min-height:80px}.full{grid-column:1/-1}.adminbtn{background:var(--g);color:#fff;border:0;padding:11px 17px;font-size:12px;cursor:pointer;margin:14px 7px 0 0}.adminbtn.light{background:#e8e6df;color:var(--ink)}.adminlist{margin-top:24px}.adminitem{border-top:1px solid var(--line);padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}.adminitem button{border:1px solid var(--line);background:#fff;padding:5px 9px;font-size:10px;cursor:pointer}.statusmsg{font-size:12px;margin-top:10px;color:var(--g);font-weight:700}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumb{position:relative;width:72px;height:72px;border:1px solid var(--line)}.thumb img{width:100%;height:100%;object-fit:cover}.thumb button{position:absolute;top:2px;right:2px;background:#000b;color:#fff;border:0;width:18px;height:18px;font-size:11px;cursor:pointer;line-height:1}
-.modal{position:fixed;inset:0;background:#000d;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}.modal[hidden]{display:none}.modal img{max-width:92vw;max-height:85vh;object-fit:contain}.modal .mclose{position:fixed;top:18px;right:22px;background:#fff;border:0;padding:8px 13px;font-weight:800;cursor:pointer}
-@media(max-width:760px){.links{display:none}.nav{height:65px}.hero{padding:78px 0}.credgrid,.grid,.aboutgrid,.contactgrid,.authbox{grid-template-columns:1fr}.credgrid{gap:12px}.head{display:block}.head p{margin-top:8px}.steps{grid-template-columns:1fr 1fr}.visual{min-height:250px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}section{padding:56px 0}}
-</style></head>
+.agentinfo{flex:1}
+.agentinfo strong{display:block}
+.mapbtn{
+  display:block;background:#f9e000;color:#222;
+  padding:13px;text-align:center;font-weight:800;margin-top:15px;
+}
+.blogitem{background:white;border:1px solid var(--line);padding:20px}
+.blogitem strong{display:block;font-size:15px;margin:10px 0}
+.blogitem span{font-size:12px;color:var(--muted)}
+#photoModal{z-index:60}
+#photoModal img{max-width:94vw;max-height:88vh;object-fit:contain}
+#photoModal button{position:absolute;top:15px;right:15px}
+@media(max-width:760px){
+  .links{display:none}
+  .logo{font-size:16px}
+  .nav{min-height:65px}
+  .hero{padding:65px 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .searchgrid{grid-template-columns:1fr 1fr}
+  .aboutgrid,.contactgrid,.authbox,.formgrid{grid-template-columns:1fr}
+  .credgrid{grid-template-columns:1fr;gap:10px}
+  .steps{grid-template-columns:1fr 1fr}
+  .head{display:block}
+  .photo{height:150px}
+  .cardbody{padding:12px}
+  .card h3{font-size:14px}
+  .price{font-size:17px}
+  .detailphoto{height:260px}
+  .detailcontent{padding:16px}
+  .modal{padding:8px}
+  .wrap{width:calc(100% - 26px)}
+  section{padding:45px 0}
+  .admin details{padding:12px}
+  .full{grid-column:auto}
+}
+</style>
+</head>
+
 <body>
-<header><div class="wrap nav"><a class="logo" href="#"><small>K REALTY · PYEONGTAEK</small>상가전문 케이(K)부동산 한소장</a><nav class="links"><a href="#listings">매물 보기</a><a href="#about">중개 안내</a><a href="#steps">상담 절차</a><a href="#contact">문의하기</a></nav><a class="navbtn" href="#contact">상담 예약</a></div></header>
+
+<header>
+<div class="wrap nav">
+  <a class="logo" href="#">
+    <small>K REALTY · PYEONGTAEK</small>
+    상가전문 케이(K)부동산 한소장
+  </a>
+  <nav class="links">
+    <a href="#listings">매물 검색</a>
+    <a href="#blog">부동산 블로그</a>
+    <a href="#about">중개 안내</a>
+    <a href="#contact">문의하기</a>
+  </nav>
+  <a class="navbtn" href="tel:01030771519">전화 상담</a>
+</div>
+</header>
+
 <main>
-<section class="hero"><div class="wrap"><div class="eyebrow">COMMERCIAL REAL ESTATE · PYEONGTAEK & GODEOK</div><h1>공간의 가치를 읽고<br>좋은 기회를 연결합니다.</h1><p>평택·고덕 상가 임대와 매매, 권리금 양도양수까지<br>현장을 이해하는 꼼꼼한 중개 상담을 약속합니다.</p><div class="actions"><a class="btn gold" href="#listings">추천 매물 보기</a><a class="btn" href="#contact">상담 문의하기</a></div></div></section>
-<div class="cred"><div class="wrap credgrid"><div><strong>평택·고덕 상권 중심</strong><span>지역과 입지를 살피는 매물 안내</span></div><div><strong>현장 중심 상담</strong><span>공간의 장점과 확인사항을 꼼꼼하게</span></div><div><strong>임대·매매 맞춤 중개</strong><span>조건에 맞는 상가를 함께 검토</span></div></div></div>
-<section id="listings"><div class="wrap"><div class="head"><div><div class="kicker">PROPERTY COLLECTION</div><h2>추천 매물</h2></div><p>관심 있는 매물을 선택해 법정 표시사항과 담당자 정보를 확인하세요.</p></div><div class="filters"><button class="filter active" data-filter="전체">전체 매물</button><button class="filter" data-filter="상가 임대">상가 임대</button><button class="filter" data-filter="상가 매매">상가 매매</button><button class="filter" data-filter="권리금 양도양수">권리금 양도양수</button></div><div class="grid" id="publicListings"><div class="empty">등록된 매물을 불러오는 중입니다...</div></div></div></section>
-<section class="about" id="about"><div class="wrap aboutgrid"><div><div class="visual"><span class="kicker">LOCAL KNOWLEDGE · TRUST</span><strong>좋은 상가를 찾는 순간부터<br>계약의 마지막까지<br>함께 살피겠습니다.</strong><span>케이(K)부동산 공인중개사사무소</span></div><div class="brokerbox"><strong>중개사무소 법정 표시사항</strong><br>상호 : 케이(K)부동산 공인중개사사무소<br>대표 공인중개사 : 한혜리 | 등록번호 : 41220-2026-10011<br>소재지 : 경기도 평택시 고덕여염6길 167, 1층 | 연락처 : 010-3077-1519</div></div><div class="aboutcopy"><div class="kicker">ABOUT K REALTY</div><h2>조건만 나열하기보다<br>공간의 가능성까지 살핍니다.</h2><p>상가를 구할 때는 입지와 배후수요뿐 아니라 건축물 용도, 시설 상태, 업종별 인허가 가능 여부 등을 함께 확인해야 합니다. 확인이 필요한 사항은 구분해 안내하고 현장 중심으로 상담하겠습니다.</p><div class="points"><div class="point">입지와 상권 확인</div><div class="point">임대 조건 비교</div><div class="point">시설 및 구조 안내</div><div class="point">계약 과정 상담</div></div></div></div></section>
-<section id="steps"><div class="wrap"><div class="head"><div><div class="kicker">CONSULTING PROCESS</div><h2>상담 절차</h2></div><p>문의부터 현장 확인과 계약까지 차근차근 안내합니다.</p></div><div class="steps"><div class="step"><b>STEP 01</b><strong>상담 접수</strong><p>희망 지역과 업종, 예산을 확인합니다.</p></div><div class="step"><b>STEP 02</b><strong>매물 제안</strong><p>조건에 맞는 매물을 비교 안내합니다.</p></div><div class="step"><b>STEP 03</b><strong>현장 확인</strong><p>공간과 시설, 확인사항을 함께 살핍니다.</p></div><div class="step"><b>STEP 04</b><strong>계약 진행</strong><p>주요 조건을 확인하고 계약 절차를 안내합니다.</p></div></div></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="head"><div><div class="kicker">CONTACT</div><h2>찾으시는 상가가 있으신가요?</h2></div><p>전화로 편하게 문의해주세요.</p></div><div class="contactgrid"><div><h2>평택·고덕 상가,<br>케이(K)부동산과 함께.</h2><p>상가 임대·매매 및 권리금 양도양수 상담을 환영합니다.</p></div><div class="contactbox"><div class="info"><span>OFFICE</span>케이(K)부동산 공인중개사사무소</div><div class="info"><span>PHONE</span>010-3077-1519</div><div class="info"><span>ADDRESS</span>경기도 평택시 고덕여염6길 167, 1층</div><div class="contactactions"><a href="tel:01030771519">전화 상담하기</a></div></div></div></div></section>
-<section class="admin" id="admin"><div class="wrap"><details><summary>매물 관리자 · 로그인 / 등록 / 수정 / 삭제</summary>
-<div class="adminnote">매물 사진 여러 장, 중개대상물 법정 표시사항(표), 매물 담당자 사진·연락처까지 한 번에 등록할 수 있습니다.</div>
+
+<section class="hero">
+<div class="wrap">
+  <div class="eyebrow">COMMERCIAL REAL ESTATE · PYEONGTAEK & GODEOK</div>
+  <h1>공간의 가치를 읽고<br>좋은 기회를 연결합니다.</h1>
+  <p>평택·고덕 상가 임대와 매매, 권리금 양도양수까지<br>
+  현장을 이해하는 꼼꼼한 중개 상담을 약속합니다.</p>
+  <div class="actions">
+    <a class="btn gold" href="#listings">추천 매물 보기</a>
+    <a class="btn" href="tel:01030771519">상담 문의하기</a>
+  </div>
+</div>
+</section>
+
+<div class="cred">
+<div class="wrap credgrid">
+  <div><strong>평택·고덕 상권 중심</strong><span>지역과 입지를 살피는 매물 안내</span></div>
+  <div><strong>현장 중심 상담</strong><span>공간의 장점과 확인사항을 꼼꼼하게</span></div>
+  <div><strong>임대·매매 맞춤 중개</strong><span>조건에 맞는 상가를 함께 검토</span></div>
+</div>
+</div>
+
+<section id="listings">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kicker">PROPERTY COLLECTION</div>
+      <h2>추천 매물</h2>
+    </div>
+    <p>원하는 조건의 상가를 찾아보세요.</p>
+  </div>
+
+  <div class="searchbox">
+    <div class="searchgrid">
+      <div>
+        <label>매물번호 / 제목</label>
+        <input id="qNumber" placeholder="예: 15192601">
+      </div>
+      <div>
+        <label>보증금 (만원)</label>
+        <div class="range">
+          <input id="qDepositMin" type="number" min="0" placeholder="최소">
+          ~
+          <input id="qDepositMax" type="number" min="0" placeholder="최대">
+        </div>
+      </div>
+      <div>
+        <label>월세 (만원)</label>
+        <div class="range">
+          <input id="qRentMin" type="number" min="0" placeholder="최소">
+          ~
+          <input id="qRentMax" type="number" min="0" placeholder="최대">
+        </div>
+      </div>
+      <div>
+        <label>전용면적 (평)</label>
+        <div class="range">
+          <input id="qAreaMin" type="number" min="0" placeholder="최소">
+          ~
+          <input id="qAreaMax" type="number" min="0" placeholder="최대">
+        </div>
+      </div>
+    </div>
+    <div class="searchactions">
+      <button class="adminbtn" id="searchBtn">매물 검색</button>
+      <button class="adminbtn light" id="resetBtn">초기화</button>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="전체">전체 매물</button>
+    <button class="filter" data-filter="상가 임대">상가 임대</button>
+    <button class="filter" data-filter="상가 매매">상가 매매</button>
+    <button class="filter" data-filter="권리금 양도양수">권리금 양도양수</button>
+  </div>
+
+  <p id="resultCount" class="meta"></p>
+
+  <div class="grid" id="publicListings">
+    <div class="empty">매물을 불러오는 중입니다...</div>
+  </div>
+</div>
+</section>
+
+<section class="blog" id="blog">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kicker">K REALTY BLOG</div>
+      <h2>한소장의 부동산 이야기</h2>
+    </div>
+    <a href="https://blog.naver.com/hanel2817" target="_blank" rel="noopener">네이버 블로그 바로가기 →</a>
+  </div>
+  <div class="grid" id="blogPosts">
+    <div class="empty">최신 블로그 글을 불러오는 중입니다.</div>
+  </div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="wrap aboutgrid">
+  <div>
+    <div class="visual">
+      <span class="kicker">LOCAL KNOWLEDGE · TRUST</span>
+      <strong>좋은 상가를 찾는 순간부터<br>계약의 마지막까지<br>함께 살피겠습니다.</strong>
+      <span>케이(K)부동산 공인중개사사무소</span>
+    </div>
+    <div class="brokerbox">
+      <strong>중개사무소 법정 표시사항</strong><br>
+      상호 : 케이(K)부동산 공인중개사사무소<br>
+      대표 공인중개사 : 한혜리<br>
+      등록번호 : 41220-2026-10011<br>
+      소재지 : 경기도 평택시 고덕여염6길 167, 1층<br>
+      연락처 : 010-3077-1519
+    </div>
+  </div>
+  <div class="aboutcopy">
+    <div class="kicker">ABOUT K REALTY</div>
+    <h2>조건만 나열하기보다<br>공간의 가능성까지 살핍니다.</h2>
+    <p>상가를 구할 때는 입지와 배후수요뿐 아니라 건축물 용도,
+    시설 상태, 업종별 인허가 가능 여부 등을 함께 확인해야 합니다.
+    현장 중심으로 꼼꼼하게 상담하겠습니다.</p>
+    <div class="points">
+      <div class="point">입지와 상권 확인</div>
+      <div class="point">임대 조건 비교</div>
+      <div class="point">시설 및 구조 안내</div>
+      <div class="point">계약 과정 상담</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="steps">
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kicker">CONSULTING PROCESS</div>
+      <h2>상담 절차</h2>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><b>STEP 01</b><strong>상담 접수</strong><p>희망 지역과 업종, 예산을 확인합니다.</p></div>
+    <div class="step"><b>STEP 02</b><strong>매물 제안</strong><p>조건에 맞는 매물을 비교합니다.</p></div>
+    <div class="step"><b>STEP 03</b><strong>현장 확인</strong><p>공간과 시설을 함께 살핍니다.</p></div>
+    <div class="step"><b>STEP 04</b><strong>계약 진행</strong><p>주요 조건과 계약 절차를 안내합니다.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap contactgrid">
+  <div>
+    <div class="kicker">CONTACT</div>
+    <h2>평택·고덕 상가,<br>케이(K)부동산과 함께.</h2>
+    <p>상가 임대·매매 및 권리금 양도양수 상담을 환영합니다.</p>
+  </div>
+  <div class="contactbox">
+    <div class="info"><span>OFFICE</span>케이(K)부동산 공인중개사사무소</div>
+    <div class="info"><span>PHONE</span>010-3077-1519</div>
+    <div class="info"><span>ADDRESS</span>경기도 평택시 고덕여염6길 167, 1층</div>
+    <div class="contactactions">
+      <a href="tel:01030771519">전화 상담</a>
+      <a href="https://blog.naver.com/hanel2817" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="https://map.kakao.com/link/search/경기도 평택시 고덕여염6길 167" target="_blank" rel="noopener">오시는 길</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="admin" id="admin">
+<div class="wrap">
+<details>
+<summary>매물 관리자 · 로그인 / 등록 / 수정 / 삭제</summary>
+
+<div class="adminnote">
+매물번호는 담당자 계정에 따라 자동 발급됩니다.
+기존 매물 수정 시 매물번호는 유지됩니다.
+</div>
 
 <div id="loginBox">
   <div class="authbox">
-    <div class="field"><label>관리자 이메일</label><input id="authEmail" type="email" placeholder="admin@example.com"></div>
-    <div class="field"><label>비밀번호</label><input id="authPassword" type="password" placeholder="비밀번호 입력"></div>
-    <div><button class="adminbtn" id="loginBtn" type="button" style="margin:0">관리자 로그인</button></div>
+    <div class="field">
+      <label>관리자 이메일</label>
+      <input id="authEmail" type="email" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>비밀번호</label>
+      <input id="authPassword" type="password" autocomplete="current-password">
+    </div>
+    <button class="adminbtn" id="loginBtn">관리자 로그인</button>
   </div>
 </div>
 
 <div id="editorBox" hidden>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-    <strong id="loggedUserText" style="font-size:12px;color:var(--g)">로그인됨</strong>
-    <button class="adminbtn light" id="logoutBtn" type="button" style="margin:0">로그아웃</button>
+
+  <div class="actions">
+    <strong id="loggedUserText"></strong>
+    <button class="adminbtn light" id="logoutBtn">로그아웃</button>
   </div>
 
-  <div class="formsec" style="margin-top:0;border-top:0;padding-top:0">
-    <h4>1. 기본 매물 정보 & 사진</h4>
+  <div class="formsec">
+    <h4>1. 기본 매물 정보</h4>
     <div class="formgrid">
-      <div class="field"><label>매물 유형 (거래형태)</label><select id="fType"><option>상가 임대</option><option>상가 매매</option><option>권리금 양도양수</option></select></div>
-      <div class="field"><label>매물 제목 *</label><input id="fTitle" placeholder="예: 고덕 중심상권 1층 코너 상가"></div>
-      <div class="field"><label>한줄 요약 (지역/층수/평수)</label><input id="fMeta" placeholder="예: 평택 고덕 · 1층 · 약 20평"></div>
-      <div class="field"><label>가격 (보증금/월세 또는 매매가)</label><input id="fPrice" placeholder="예: 보증금 2,000 / 월세 120 (만원)"></div>
-      <div class="field"><label>권리금</label><input id="fPremium" placeholder="예: 없음 / 협의 / 3,000만원"></div>
-      <div class="field"><label>매물 사진 여러 장 선택 (Ctrl/드래그)</label><input id="fPhotoFiles" type="file" accept="image/*" multiple></div>
-      <div class="field full" id="existingPhotosWrap" hidden><label>등록된 매물 사진 (X 버튼으로 개별 삭제)</label><div class="thumbs" id="existingThumbs"></div></div>
+      <div class="field">
+        <label>매물번호 (자동 발급)</label>
+        <input id="fNumber" readonly placeholder="저장 시 자동 발급">
+      </div>
+      <div class="field">
+        <label>매물 유형</label>
+        <select id="fType">
+          <option>상가 임대</option>
+          <option>상가 매매</option>
+          <option>권리금 양도양수</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>매물 제목 *</label>
+        <input id="fTitle" placeholder="예: 고덕 중심상권 1층 코너 상가">
+      </div>
+      <div class="field full">
+        <label>한줄 요약</label>
+        <input id="fMeta" placeholder="예: 평택 고덕 · 1층 · 20평">
+      </div>
+      <div class="field">
+        <label>보증금 (만원)</label>
+        <input id="fDeposit" type="number" min="0" placeholder="2000">
+      </div>
+      <div class="field">
+        <label>월세 (만원)</label>
+        <input id="fRent" type="number" min="0" placeholder="120">
+      </div>
+      <div class="field">
+        <label>전용면적 (평)</label>
+        <input id="fArea" type="number" min="0" step="0.01" placeholder="20">
+      </div>
+      <div class="field">
+        <label>매매가 또는 별도 가격 표시</label>
+        <input id="fPrice" placeholder="예: 매매 5억원">
+      </div>
+      <div class="field">
+        <label>권리금</label>
+        <input id="fPremium" placeholder="없음 / 협의 / 3000만원">
+      </div>
+      <div class="field">
+        <label>매물 사진 (여러 장 선택 가능)</label>
+        <input id="fPhotoFiles" type="file" accept="image/*" multiple>
+      </div>
+      <div class="field full" id="existingPhotosWrap" hidden>
+        <label>기존 매물 사진</label>
+        <div class="thumbs" id="existingThumbs"></div>
+      </div>
     </div>
   </div>
 
   <div class="formsec">
-    <h4>2. 중개대상물 법정 표시사항 (카드에 표로 자동 정리됨)</h4>
+    <h4>2. 중개대상물 법정 표시사항</h4>
     <div class="formgrid">
-      <div class="field"><label>소재지</label><input id="sLocation" placeholder="예: 경기도 평택시 고덕동"></div>
-      <div class="field"><label>면적 (전용 / 계약 ㎡)</label><input id="sArea" placeholder="예: 전용 66.1㎡(20평) / 계약 99.2㎡(30평)"></div>
-      <div class="field"><label>중개대상물 종류 (건축물 용도)</label><input id="sUsage" placeholder="예: 제1·2종 근린생활시설"></div>
-      <div class="field"><label>총 층수 / 해당 층</label><input id="sFloor" placeholder="예: 지상 5층 중 1층"></div>
-      <div class="field"><label>사용승인일</label><input id="sApproval" placeholder="예: 2023.08.15"></div>
-      <div class="field"><label>주차대수</label><input id="sParking" placeholder="예: 총 25대 (1대 가능)"></div>
-      <div class="field"><label>관리비</label><input id="sMaint" placeholder="예: 월 15만원 (공과금 별도)"></div>
-      <div class="field"><label>방향 (주출입구 기준)</label><input id="sDir" placeholder="예: 남동향 (주출입구 기준)"></div>
-      <div class="field"><label>입주가능일</label><input id="sMovein" placeholder="예: 즉시 입주 가능 (협의)"></div>
-      <div class="field"><label>방 수 / 욕실 수</label><input id="sRooms" placeholder="예: 상가 해당없음 (내부 화장실 1)"></div>
+      <div class="field"><label>소재지</label><input id="sLocation" placeholder="경기도 평택시 고덕동"></div>
+      <div class="field"><label>면적 (전용 / 계약 ㎡)</label><input id="sArea" placeholder="전용 66.1㎡ / 계약 99.2㎡"></div>
+      <div class="field"><label>건축물 용도</label><input id="sUsage"></div>
+      <div class="field"><label>총 층수 / 해당 층</label><input id="sFloor"></div>
+      <div class="field"><label>사용승인일</label><input id="sApproval"></div>
+      <div class="field"><label>주차대수</label><input id="sParking"></div>
+      <div class="field"><label>관리비 및 포함 항목</label><input id="sMaint"></div>
+      <div class="field"><label>방향 (기준 포함)</label><input id="sDir"></div>
+      <div class="field"><label>입주가능일</label><input id="sMovein"></div>
+      <div class="field"><label>방 수 / 욕실 수</label><input id="sRooms"></div>
     </div>
   </div>
 
   <div class="formsec">
-    <h4>3. 매물 담당자 정보 & 상세 설명</h4>
+    <h4>3. 담당자 정보 및 상세 설명</h4>
     <div class="formgrid">
-      <div class="field"><label>담당자 성명 / 직함</label><input id="aName" placeholder="예: 홍길동 대표 공인중개사"></div>
-      <div class="field"><label>담당자 연락처</label><input id="aPhone" placeholder="예: 010-3077-1519"></div>
-      <div class="field"><label>담당자 사진 업로드</label><input id="aPhotoFile" type="file" accept="image/*"></div>
-      <div class="field"><label>담당자 사진 미리보기</label><div id="agentPreview" style="font-size:11px;color:var(--muted);padding-top:6px">등록된 담당자 사진 없음</div></div>
-      <div class="field full"><label>상세 설명 (입지, 추천 업종, 특징 등)</label><textarea id="fDesc" placeholder="현장 특징 및 추천 업종 등을 자유롭게 입력하세요."></textarea></div>
+      <div class="field"><label>담당자 성명 / 직함</label><input id="aName" value="한혜리 대표 공인중개사"></div>
+      <div class="field"><label>담당자 연락처</label><input id="aPhone" value="010-3077-1519"></div>
+      <div class="field"><label>담당자 사진</label><input id="aPhotoFile" type="file" accept="image/*"></div>
+      <div class="field"><label>담당자 사진 미리보기</label><div id="agentPreview"></div></div>
+      <div class="field full"><label>상세 설명</label><textarea id="fDesc" placeholder="입지, 시설, 추천 업종 및 특징을 입력하세요."></textarea></div>
     </div>
   </div>
 
-  <button class="adminbtn" id="saveBtn" type="button">매물 등록하기</button>
-  <button class="adminbtn light" id="cancelBtn" type="button" hidden>수정 취소</button>
-  <div class="adminlist" id="adminListings"></div>
+  <div class="actions">
+    <button class="adminbtn" id="saveBtn">매물 등록하기</button>
+    <button class="adminbtn light" id="cancelBtn" hidden>수정 취소</button>
+  </div>
+
+  <h4>등록된 매물 관리</h4>
+  <input id="adminSearch" placeholder="매물번호 또는 제목 검색">
+  <div id="adminListings"></div>
 </div>
+
 <div class="statusmsg" id="adminStatus"></div>
-</details></div></section>
+</details>
+</div>
+</section>
+
 </main>
+
 <footer>
-  <div class="wrap foot">
-    <div>
-      <strong>케이(K)부동산 공인중개사사무소</strong> | 대표 공인중개사 : <strong>대표 한혜리 </strong> | 중개사무소 등록번호 : <strong>41220-2026-10011</strong><br>
-      소재지 : 경기도 평택시 고덕여염6길 167, 1층 | 연락처 : 010-3077-1519
-    </div>
-    <div>© 2026 케이(K)부동산 공인중개사사무소. All rights reserved.</div>
-  </div>
+<div class="wrap">
+  <strong>케이(K)부동산 공인중개사사무소</strong><br>
+  대표 공인중개사 : 한혜리 | 등록번호 : 41220-2026-10011<br>
+  경기도 평택시 고덕여염6길 167, 1층 | 010-3077-1519<br><br>
+  © 2026 K REALTY. All rights reserved.
+</div>
 </footer>
 
-<div class="modal" id="photoModal" hidden onclick="this.hidden=true">
-  <button class="mclose" type="button">닫기</button>
-  <img id="modalImg" src="" alt="확대 사진">
+<div class="modal" id="detailModal" hidden>
+  <div class="detailpanel" role="dialog" aria-modal="true" aria-label="매물 상세정보">
+    <button class="closebtn" id="closeDetail">닫기 ×</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="photoModal" hidden>
+  <button class="adminbtn" id="closePhoto">닫기 ×</button>
+  <img id="modalImg" alt="매물 확대 사진">
 </div>
 
 <script type="module">
+
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL = 'https://tacugrxqbxigszazydkv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_yjOiTbjRM-S1gRv4OdQPog_2i3k0Iu-';
-const BUCKET_NAME = 'property-images';
 const TABLE_NAME = 'properties';
+const BUCKET_NAME = 'property-images';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const el = id => document.getElementById(id);
 
 let items = [];
+let currentUser = null;
 let editingId = null;
 let currentPhotos = [];
 let currentAgentPhoto = '';
-let slideIndex = {};
 let filter = '전체';
-let currentUser = null;
+let detailItem = null;
+let detailIndex = 0;
 
-const el = id => document.getElementById(id);
-const safe = s => String(s || '').replace(/[&<>"']/g, c => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+const safe = s => String(s ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
 }[c]));
 
-function parsePhotos(raw) {
-  if (!raw) return [];
-  const trimmed = String(raw).trim();
-  if (!trimmed) return [];
-  if (trimmed.startsWith('[')) {
-    try {
-      const arr = JSON.parse(trimmed);
-      return Array.isArray(arr) ? arr.filter(u => /^https?:\/\//i.test(u)) : [];
-    } catch { return []; }
+function validUrl(value){
+  try{
+    const u = new URL(value);
+    return ['https:','http:'].includes(u.protocol) ? u.href : '';
+  }catch{
+    return '';
   }
-  return /^https?:\/\//i.test(trimmed) ? [trimmed] : [];
 }
 
-function packDescription(specs, agent, body) {
-  const hasAny = Object.values(specs).some(Boolean) || Object.values(agent).some(Boolean);
-  if (!hasAny) return body;
-  return `<!--KMETA:${JSON.stringify({ specs, agent })}-->\n${body}`;
+function parsePhotos(raw){
+  if(!raw)return [];
+  try{
+    const arr = Array.isArray(raw) ? raw : JSON.parse(raw);
+    if(Array.isArray(arr))return arr.map(validUrl).filter(Boolean);
+  }catch{}
+  const url = validUrl(raw);
+  return url ? [url] : [];
 }
 
-function unpackDescription(raw) {
+function unpackDescription(raw){
   const text = String(raw || '');
   const match = text.match(/^<!--KMETA:([\s\S]*?)-->\n?/);
-  if (!match) return { specs: {}, agent: {}, body: text };
-  try {
-    const parsed = JSON.parse(match[1]);
+  if(!match)return {specs:{},agent:{},body:text};
+  try{
+    const data = JSON.parse(match[1]);
     return {
-      specs: parsed.specs || {},
-      agent: parsed.agent || {},
-      body: text.slice(match[0].length)
+      specs:data.specs || {},
+      agent:data.agent || {},
+      body:text.slice(match[0].length)
     };
-  } catch {
-    return { specs: {}, agent: {}, body: text };
+  }catch{
+    return {specs:{},agent:{},body:text};
   }
 }
 
-function setStatus(msg, isError = false) {
-  const box = el('adminStatus');
-  box.textContent = msg || '';
-  box.style.color = isError ? '#b42318' : '#142a23';
+function packDescription(specs,agent,body){
+  return `<!--KMETA:${JSON.stringify({specs,agent})}-->\n${body}`;
 }
 
-function renderThumbs() {
-  const wrap = el('existingPhotosWrap');
-  if (!currentPhotos.length) {
-    wrap.hidden = true;
-    el('existingThumbs').innerHTML = '';
-    return;
+function setStatus(msg,error=false){
+  el('adminStatus').textContent = msg;
+  el('adminStatus').style.color = error ? '#b42318' : '#142a23';
+}
+
+function numberValue(id){
+  const raw = el(id).value.trim();
+  if(raw==='')return null;
+  const n = Number(raw);
+  return Number.isFinite(n) && n>=0 ? n : null;
+}
+
+function formatNumber(n){
+  return Number(n).toLocaleString('ko-KR');
+}
+
+function legacyPrice(x){
+  const text = String(x.price || '').replace(/,/g,'');
+  const d = text.match(/보증금\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(억|만)?/);
+  const r = text.match(/월세\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(억|만)?/);
+  const pair = text.match(/^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*(?:만원)?\s*$/);
+  const convert = m => m ? Number(m[1])*(m[2]==='억'?10000:1) : null;
+  return {
+    deposit:d ? convert(d) : pair ? Number(pair[1]) : null,
+    rent:r ? convert(r) : pair ? Number(pair[2]) : null
+  };
+}
+
+function legacyArea(x){
+  const text = String(x.specs?.area || '');
+  const exclusive = text.split(/계약|공급/)[0];
+  const p = exclusive.match(/(\d+(?:\.\d+)?)\s*평/);
+  const m = exclusive.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m2|m²)/i);
+  if(p)return Number(p[1]);
+  if(m)return Math.round(Number(m[1])/3.305785*100)/100;
+  const summary = String(x.meta || '').match(/(\d+(?:\.\d+)?)\s*평/);
+  return summary ? Number(summary[1]) : null;
+}
+
+function getDeposit(x){
+  return x.deposit_manwon ?? legacyPrice(x).deposit;
+}
+
+function getRent(x){
+  return x.rent_manwon ?? legacyPrice(x).rent;
+}
+
+function getArea(x){
+  return x.area_pyeong ?? legacyArea(x);
+}
+
+function displayPrice(x){
+  if(x.type==='상가 매매')return x.price || '매매가 문의';
+  const d = getDeposit(x);
+  const r = getRent(x);
+  if(d!==null && r!==null){
+    return `${formatNumber(d)} / ${formatNumber(r)}만원`;
   }
-  wrap.hidden = false;
-  el('existingThumbs').innerHTML = currentPhotos.map((url, idx) => `
-    <div class="thumb">
-      <img src="${safe(url)}" alt="사진 ${idx + 1}">
-      <button type="button" onclick="window.__removePhoto(${idx})" title="삭제">×</button>
-    </div>
-  `).join('');
+  return x.price || '가격 문의';
 }
 
-function renderAgentPreview() {
-  const box = el('agentPreview');
-  if (!currentAgentPhoto) {
-    box.innerHTML = '등록된 담당자 사진 없음';
-    return;
-  }
-  box.innerHTML = `<div style="display:flex;align-items:center;gap:8px">
-    <img src="${safe(currentAgentPhoto)}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid #ddd">
-    <button type="button" onclick="window.__removeAgentPhoto()" style="border:1px solid #ccc;background:#fff;padding:3px 7px;font-size:10px;cursor:pointer">사진 삭제</button>
-  </div>`;
-}
-
-window.__removePhoto = idx => {
-  currentPhotos.splice(idx, 1);
-  renderThumbs();
-};
-
-window.__removeAgentPhoto = () => {
-  currentAgentPhoto = '';
-  el('aPhotoFile').value = '';
-  renderAgentPreview();
-};
-
-function updateAuthUI() {
-  if (currentUser) {
-    el('loginBox').hidden = true;
-    el('editorBox').hidden = false;
-    el('loggedUserText').textContent = `관리자 로그인 중: ${currentUser.email}`;
-  } else {
-    el('loginBox').hidden = false;
-    el('editorBox').hidden = true;
-    clearForm();
-  }
-  renderAdminList();
-}
-
-async function fetchProperties() {
-  const { data, error } = await supabase
+async function fetchProperties(){
+  const {data,error} = await supabase
     .from(TABLE_NAME)
     .select('*')
-    .order('id', { ascending: false });
+    .order('id',{ascending:false});
 
-  if (error) {
-    el('publicListings').innerHTML = `<div class="empty">매물을 불러오지 못했습니다: ${safe(error.message)}</div>`;
+  if(error){
+    el('publicListings').innerHTML =
+      '<div class="empty">매물을 불러오지 못했습니다.</div>';
+    console.error(error);
+    setStatus(error.message,true);
     return;
   }
-  items = (data || []).map(x => {
-    const unpacked = unpackDescription(x.description);
+
+  items = (data || []).map(x=>{
+    const u = unpackDescription(x.description);
     return {
       ...x,
-      photos: parsePhotos(x.photo),
-      specs: unpacked.specs,
-      agent: unpacked.agent,
-      cleanDesc: unpacked.body
+      photos:parsePhotos(x.photo),
+      specs:u.specs,
+      agent:u.agent,
+      cleanDesc:u.body
     };
   });
+
   renderPublic();
   renderAdminList();
 }
 
-window.__slide = (id, dir) => {
-  const item = items.find(x => x.id === id);
-  if (!item || item.photos.length <= 1) return;
-  const len = item.photos.length;
-  const cur = slideIndex[id] || 0;
-  slideIndex[id] = (cur + dir + len) % len;
-  renderPublic();
-};
-
-window.__zoom = url => {
-  el('modalImg').src = url;
-  el('photoModal').hidden = false;
-};
-
-function buildSpecTable(specs) {
-  const rows = [
-    ['소재지', specs.location],
-    ['면적', specs.area],
-    ['건축물 용도', specs.usage],
-    ['총 층/해당 층', specs.floor],
-    ['사용승인일', specs.approval],
-    ['주차대수', specs.parking],
-    ['관리비', specs.maint],
-    ['방향', specs.dir],
-    ['입주가능일', specs.movein],
-    ['방 / 욕실 수', specs.rooms]
-  ].filter(([, val]) => val && String(val).trim());
-
-  if (!rows.length) return '';
-  return `<table class="spectable"><tbody>${rows.map(([k, v]) => `<tr><th>${safe(k)}</th><td>${safe(v)}</td></tr>`).join('')}</tbody></table>`;
+function inRange(value,minId,maxId){
+  const min = numberValue(minId);
+  const max = numberValue(maxId);
+  if(min===null && max===null)return true;
+  if(value===null || value===undefined || value==='')return false;
+  const n = Number(value);
+  return Number.isFinite(n) &&
+    (min===null || n>=min) &&
+    (max===null || n<=max);
 }
 
-function buildAgentCard(agent) {
-  const name = (agent.name || '').trim();
-  const phone = (agent.phone || '').trim();
-  const photo = (agent.photo || '').trim();
-  if (!name && !phone && !photo) return '';
-  const telHref = phone ? `tel:${phone.replace(/[^0-9+]/g, '')}` : 'tel:01030771519';
-  return `<div class="agentcard">
-    <div class="agentavatar">${photo ? `<img src="${safe(photo)}" alt="${safe(name || '담당자')}">` : '담당'}</div>
-    <div class="agentinfo">
-      <strong>${safe(name || '매물 담당 공인중개사')}</strong>
-      <span>${safe(phone || '010-3077-1519')}</span>
-    </div>
-    <a class="agentcall" href="${safe(telHref)}">문의</a>
-  </div>`;
-}
+function renderPublic(){
+  const keyword = el('qNumber').value.trim().toLowerCase();
 
-function renderPublic() {
-  const shown = items.filter(x => filter === '전체' || x.type === filter);
+  const shown = items.filter(x=>{
+    if(filter!=='전체' && x.type!==filter)return false;
+
+    const text = `${x.property_no || ''} ${x.title || ''} ${x.meta || ''}`.toLowerCase();
+    if(keyword && !text.includes(keyword))return false;
+
+    return inRange(getDeposit(x),'qDepositMin','qDepositMax') &&
+      inRange(getRent(x),'qRentMin','qRentMax') &&
+      inRange(getArea(x),'qAreaMin','qAreaMax');
+  });
+
+  el('resultCount').textContent = `검색 결과 ${shown.length}개`;
+
   el('publicListings').innerHTML = shown.length
-    ? shown.map(x => {
-      const photos = x.photos || [];
-      const idx = Math.min(slideIndex[x.id] || 0, Math.max(0, photos.length - 1));
-      const curUrl = photos[idx] || '';
-      const controls = photos.length > 1
-        ? `<button type="button" class="pnav prev" onclick="window.__slide(${x.id}, -1)">‹</button>
-           <button type="button" class="pnav next" onclick="window.__slide(${x.id}, 1)">›</button>
-           <span class="pbadge">${idx + 1} / ${photos.length}</span>`
-        : '';
-      return `
-      <article class="card">
+    ? shown.map(x=>`
+      <article class="card" data-id="${safe(x.id)}" tabindex="0" role="button" aria-label="${safe(x.title)} 상세보기">
         <div class="photo">
-          ${curUrl ? `<img src="${safe(curUrl)}" alt="${safe(x.title)}" onclick="window.__zoom('${safe(curUrl)}')">${controls}` : '매물 사진'}
+          ${x.photos[0] ? `<img src="${safe(x.photos[0])}" alt="${safe(x.title)}" loading="lazy">` : '매물 사진'}
+          <span class="number">매물번호 ${safe(x.property_no || '미부여')}</span>
+          ${x.photos.length ? `<span class="pbadge">사진 ${x.photos.length}장</span>` : ''}
         </div>
         <div class="cardbody">
           <span class="tag">${safe(x.type)}</span>
           <h3>${safe(x.title)}</h3>
-          <div class="meta">${safe(x.meta)}</div>
-          <div class="price">${safe(x.price)}</div>
+          <div class="meta">${safe(x.meta || x.specs.location || '')}</div>
+          <div class="price">${safe(displayPrice(x))}</div>
           <div class="premium">권리금 : ${safe(x.premium || '문의')}</div>
-          ${buildSpecTable(x.specs || {})}
-          <div class="desc">${safe(x.cleanDesc)}</div>
-          ${buildAgentCard(x.agent || {})}
+          <div class="meta">${getArea(x)!==null ? '전용 '+safe(getArea(x))+'평' : ''}</div>
+          <span class="detailbtn" style="text-align:center">매물 상세보기 →</span>
         </div>
-      </article>`;
-    }).join('')
-    : '<div class="empty">등록된 매물이 없습니다.</div>';
-}
-
-function renderAdminList() {
-  if (!currentUser) return;
-  el('adminListings').innerHTML = '<h4>등록된 매물 관리</h4>' + (items.length
-    ? items.map(x => `
-      <div class="adminitem">
-        <span>${safe(x.type)} · ${safe(x.title)} (사진 ${(x.photos || []).length}장)</span>
-        <span>
-          <button type="button" onclick="window.__editProp(${x.id})">수정</button>
-          <button type="button" onclick="window.__delProp(${x.id})">삭제</button>
-        </span>
-      </div>
+      </article>
     `).join('')
-    : '<p style="font-size:12px;color:#888">등록된 매물이 없습니다.</p>');
-}
+    : '<div class="empty">조건에 맞는 매물이 없습니다.</div>';
 
-function clearForm() {
-  [
-    'fTitle', 'fMeta', 'fPrice', 'fPremium', 'fDesc',
-    'sLocation', 'sArea', 'sUsage', 'sFloor', 'sApproval',
-    'sParking', 'sMaint', 'sDir', 'sMovein', 'sRooms',
-    'aName', 'aPhone'
-  ].forEach(id => { el(id).value = ''; });
-  el('fType').selectedIndex = 0;
-  el('fPhotoFiles').value = '';
-  el('aPhotoFile').value = '';
-  currentPhotos = [];
-  currentAgentPhoto = '';
-  renderThumbs();
-  renderAgentPreview();
-  editingId = null;
-  el('saveBtn').textContent = '매물 등록하기';
-  el('cancelBtn').hidden = true;
-}
-
-async function uploadSingleFile(file, prefix = 'prop') {
-  const ext = file.name.split('.').pop() || 'jpg';
-  const filePath = `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
-  const { error } = await supabase.storage
-    .from(BUCKET_NAME)
-    .upload(filePath, file, { cacheControl: '3600', upsert: false });
-  if (error) throw new Error(`사진(${file.name}) 업로드 실패: ` + error.message);
-  const { data } = supabase.storage.from(BUCKET_NAME).getPublicUrl(filePath);
-  return data.publicUrl;
-}
-
-async function uploadSelectedFiles() {
-  const files = Array.from(el('fPhotoFiles').files || []);
-  const uploadedUrls = [];
-  for (let i = 0; i < files.length; i++) {
-    setStatus(`매물 사진 업로드 중 (${i + 1}/${files.length})...`);
-    uploadedUrls.push(await uploadSingleFile(files[i], `prop-${i}`));
-  }
-  return uploadedUrls;
-}
-
-el('loginBtn').onclick = async () => {
-  const email = el('authEmail').value.trim();
-  const password = el('authPassword').value;
-  if (!email || !password) {
-    setStatus('이메일과 비밀번호를 모두 입력해주세요.', true);
-    return;
-  }
-  setStatus('로그인 중...');
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) {
-    setStatus('로그인 실패: ' + error.message, true);
-    return;
-  }
-  currentUser = data.user;
-  setStatus('관리자로 로그인되었습니다.');
-  updateAuthUI();
-};
-
-el('logoutBtn').onclick = async () => {
-  await supabase.auth.signOut();
-  currentUser = null;
-  setStatus('로그아웃되었습니다.');
-  updateAuthUI();
-};
-
-el('saveBtn').onclick = async () => {
-  if (!currentUser) {
-    setStatus('먼저 관리자 로그인을 해주세요.', true);
-    return;
-  }
-  const title = el('fTitle').value.trim();
-  if (!title) {
-    alert('매물 제목을 입력해주세요.');
-    return;
-  }
-
-  el('saveBtn').disabled = true;
-  setStatus(editingId ? '매물 수정 중...' : '매물 등록 중...');
-
-  try {
-    const newlyUploaded = await uploadSelectedFiles();
-    const allPhotos = [...currentPhotos, ...newlyUploaded];
-
-    let agentPhotoUrl = currentAgentPhoto;
-    const agentFile = el('aPhotoFile').files?.[0];
-    if (agentFile) {
-      setStatus('담당자 사진 업로드 중...');
-      agentPhotoUrl = await uploadSingleFile(agentFile, 'agent');
-    }
-
-    const specs = {
-      location: el('sLocation').value.trim(),
-      area: el('sArea').value.trim(),
-      usage: el('sUsage').value.trim(),
-      floor: el('sFloor').value.trim(),
-      approval: el('sApproval').value.trim(),
-      parking: el('sParking').value.trim(),
-      maint: el('sMaint').value.trim(),
-      dir: el('sDir').value.trim(),
-      movein: el('sMovein').value.trim(),
-      rooms: el('sRooms').value.trim()
+  el('publicListings').querySelectorAll('.card').forEach(card=>{
+    const open = ()=>openDetail(card.dataset.id);
+    card.onclick = open;
+    card.onkeydown = e=>{
+      if(e.key==='Enter' || e.key===' '){
+        e.preventDefault();
+        open();
+      }
     };
+  });
+}
 
-    const agent = {
-      name: el('aName').value.trim(),
-      phone: el('aPhone').value.trim(),
-      photo: agentPhotoUrl
+function buildSpecTable(specs){
+  const rows = [
+    ['소재지',specs.location],
+    ['면적',specs.area],
+    ['건축물 용도',specs.usage],
+    ['총 층 / 해당 층',specs.floor],
+    ['사용승인일',specs.approval],
+    ['주차대수',specs.parking],
+    ['관리비',specs.maint],
+    ['방향',specs.dir],
+    ['입주가능일',specs.movein],
+    ['방 / 욕실 수',specs.rooms]
+  ];
+  return `<table class="spectable"><tbody>
+    ${rows.map(([k,v])=>`<tr><th>${safe(k)}</th><td>${safe(v || '미입력')}</td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+function buildAgentCard(agent){
+  const name = agent.name || '한혜리 대표 공인중개사';
+  const phone = agent.phone || '010-3077-1519';
+  const photo = validUrl(agent.photo);
+  return `
+    <div class="agentcard">
+      <div class="agentavatar">
+        ${photo ? `<img src="${safe(photo)}" alt="담당자 사진">` : ''}
+      </div>
+      <div class="agentinfo">
+        <span class="meta">매물 담당자</span>
+        <strong>${safe(name)}</strong>
+        <span>${safe(phone)}</span>
+      </div>
+      <a class="adminbtn" href="tel:${safe(phone.replace(/[^0-9+]/g,''))}">전화 문의</a>
+    </div>`;
+}
+
+function openDetail(id){
+  detailItem = items.find(x=>String(x.id)===String(id));
+  if(!detailItem)return;
+  detailIndex = 0;
+  renderDetail();
+  el('detailModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function renderDetail(){
+  const x = detailItem;
+  if(!x)return;
+
+  const address = x.specs.location || '';
+  const photo = x.photos[detailIndex];
+
+  el('detailBody').innerHTML = `
+    <div class="detailphoto">
+      ${photo ? `<img id="detailImage" src="${safe(photo)}" alt="${safe(x.title)}">` : '등록된 사진 없음'}
+      ${x.photos.length>1 ? `
+        <button class="pnav prev" id="prevPhoto">‹</button>
+        <button class="pnav next" id="nextPhoto">›</button>
+        <span class="pbadge">${detailIndex+1} / ${x.photos.length}</span>
+      ` : ''}
+    </div>
+    <div class="detailcontent">
+      <span class="tag">${safe(x.type)}</span>
+      <p class="meta">매물번호 ${safe(x.property_no || '미부여')}</p>
+      <h2>${safe(x.title)}</h2>
+      <div class="meta">${safe(x.meta)}</div>
+      <div class="price">${safe(displayPrice(x))}</div>
+      <p>권리금 : ${safe(x.premium || '문의')}</p>
+      <h3>매물 기본 정보</h3>
+      ${buildSpecTable(x.specs)}
+      <h3>매물 상세 설명</h3>
+      <div class="desc">${safe(x.cleanDesc)}</div>
+      ${address ? `
+        <a class="mapbtn" href="https://map.kakao.com/link/search/${encodeURIComponent(address)}" target="_blank" rel="noopener">카카오맵에서 매물 위치 검색</a>
+      ` : ''}
+      ${buildAgentCard(x.agent)}
+      <p class="meta">케이(K)부동산 공인중개사사무소<br>
+      대표 한혜리 · 등록번호 41220-2026-10011<br>
+      경기도 평택시 고덕여염6길 167, 1층 · 010-3077-1519</p>
+    </div>`;
+
+  if(el('detailImage')){
+    el('detailImage').onclick = ()=>{
+      el('modalImg').src = photo;
+      el('photoModal').hidden = false;
     };
+  }
 
-    const payload = {
-      type: el('fType').value,
-      title,
-      meta: el('fMeta').value.trim(),
-      price: el('fPrice').value.trim(),
-      premium: el('fPremium').value.trim(),
-      photo: JSON.stringify(allPhotos),
-      description: packDescription(specs, agent, el('fDesc').value.trim())
+  if(el('prevPhoto')){
+    el('prevPhoto').onclick = ()=>{
+      detailIndex = (detailIndex-1+x.photos.length)%x.photos.length;
+      renderDetail();
     };
-
-    const res = editingId
-      ? await supabase.from(TABLE_NAME).update(payload).eq('id', editingId)
-      : await supabase.from(TABLE_NAME).insert([payload]);
-
-    if (res.error) throw new Error(res.error.message);
-
-    setStatus(editingId ? '매물이 수정되었습니다.' : '새 매물이 등록되었습니다.');
-    clearForm();
-    await fetchProperties();
-  } catch (err) {
-    setStatus(err.message, true);
-  } finally {
-    el('saveBtn').disabled = false;
+    el('nextPhoto').onclick = ()=>{
+      detailIndex = (detailIndex+1)%x.photos.length;
+      renderDetail();
+    };
   }
+}
+
+function closeDetail(){
+  el('detailModal').hidden = true;
+  el('photoModal').hidden = true;
+  document.body.style.overflow = '';
+  detailItem = null;
+}
+
+el('closeDetail').onclick = closeDetail;
+el('closePhoto').onclick = ()=>el('photoModal').hidden=true;
+
+el('detailModal').onclick = e=>{
+  if(e.target===el('detailModal'))closeDetail();
 };
 
-el('cancelBtn').onclick = clearForm;
-
-window.__editProp = id => {
-  const x = items.find(item => item.id === id);
-  if (!x) return;
-  el('fType').value = x.type || '상가 임대';
-  el('fTitle').value = x.title || '';
-  el('fMeta').value = x.meta || '';
-  el('fPrice').value = x.price || '';
-  el('fPremium').value = x.premium || '';
-  el('fDesc').value = x.cleanDesc || '';
-
-  const s = x.specs || {};
-  el('sLocation').value = s.location || '';
-  el('sArea').value = s.area || '';
-  el('sUsage').value = s.usage || '';
-  el('sFloor').value = s.floor || '';
-  el('sApproval').value = s.approval || '';
-  el('sParking').value = s.parking || '';
-  el('sMaint').value = s.maint || '';
-  el('sDir').value = s.dir || '';
-  el('sMovein').value = s.movein || '';
-  el('sRooms').value = s.rooms || '';
-
-  const a = x.agent || {};
-  el('aName').value = a.name || '';
-  el('aPhone').value = a.phone || '';
-  currentAgentPhoto = a.photo || '';
-  el('aPhotoFile').value = '';
-  renderAgentPreview();
-
-  el('fPhotoFiles').value = '';
-  currentPhotos = [...(x.photos || [])];
-  renderThumbs();
-
-  editingId = x.id;
-  el('saveBtn').textContent = '수정 내용 저장';
-  el('cancelBtn').hidden = false;
-  document.querySelector('.admin details').open = true;
-  document.querySelector('.admin').scrollIntoView({ behavior: 'smooth' });
+el('photoModal').onclick = e=>{
+  if(e.target===el('photoModal'))el('photoModal').hidden=true;
 };
 
-window.__delProp = async id => {
-  if (!confirm('이 매물을 삭제할까요?')) return;
-  const { error } = await supabase.from(TABLE_NAME).delete().eq('id', id);
-  if (error) {
-    setStatus('삭제 실패: ' + error.message, true);
-    return;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(!el('photoModal').hidden)el('photoModal').hidden=true;
+    else closeDetail();
   }
-  setStatus('매물이 삭제되었습니다.');
-  if (editingId === id) clearForm();
-  await fetchProperties();
+});
+
+el('searchBtn').onclick = renderPublic;
+
+el('qNumber').onkeydown = e=>{
+  if(e.key==='Enter')renderPublic();
 };
 
-document.querySelectorAll('.filter').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+el('resetBtn').onclick = ()=>{
+  ['qNumber','qDepositMin','qDepositMax','qRentMin','qRentMax','qAreaMin','qAreaMax']
+    .forEach(id=>el(id).value='');
+  filter='전체';
+  document.querySelectorAll('.filter').forEach(b=>{
+    b.classList.toggle('active',b.dataset.filter==='전체');
+  });
+  renderPublic();
+};
+
+document.querySelectorAll('.filter').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
     b.classList.add('active');
-    filter = b.dataset.filter;
+    filter=b.dataset.filter;
     renderPublic();
   };
 });
 
-const { data: sessionData } = await supabase.auth.getSession();
-currentUser = sessionData?.session?.user || null;
-updateAuthUI();
-await fetchProperties();
+function renderThumbs(){
+  el('existingPhotosWrap').hidden = !currentPhotos.length;
+  el('existingThumbs').innerHTML = currentPhotos.map((url,i)=>`
+    <div class="thumb">
+      <img src="${safe(url)}" alt="매물 사진">
+      <button type="button" data-index="${i}">×</button>
+    </div>`).join('');
+
+  el('existingThumbs').querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      currentPhotos.splice(Number(b.dataset.index),1);
+      renderThumbs();
+    };
+  });
+}
+
+function renderAgentPreview(){
+  el('agentPreview').innerHTML = currentAgentPhoto
+    ? `<img src="${safe(currentAgentPhoto)}" style="width:50px;height:50px;border-radius:50%;object-fit:cover">
+       <button id="removeAgent" type="button">사진 삭제</button>`
+    : '<span class="meta">등록된 담당자 사진 없음</span>';
+
+  if(el('removeAgent')){
+    el('removeAgent').onclick=()=>{
+      currentAgentPhoto='';
+      el('aPhotoFile').value='';
+      renderAgentPreview();
+    };
+  }
+}
+
+function updateAuthUI(){
+  el('loginBox').hidden=!!currentUser;
+  el('editorBox').hidden=!currentUser;
+
+  if(currentUser){
+    el('loggedUserText').textContent=`관리자 로그인 중: ${currentUser.email}`;
+  }else{
+    clearForm();
+  }
+  renderAdminList();
+}
+
+el('loginBtn').onclick=async()=>{
+  const email=el('authEmail').value.trim();
+  const password=el('authPassword').value;
+
+  if(!email || !password){
+    setStatus('이메일과 비밀번호를 입력해주세요.',true);
+    return;
+  }
+
+  setStatus('로그인 중...');
+
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+
+  if(error){
+    setStatus('로그인 실패: '+error.message,true);
+    return;
+  }
+
+  currentUser=data.user;
+  el('authPassword').value='';
+  updateAuthUI();
+  setStatus('관리자로 로그인되었습니다.');
+  await fetchProperties();
+};
+
+el('logoutBtn').onclick=async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){
+    setStatus(error.message,true);
+    return;
+  }
+  currentUser=null;
+  updateAuthUI();
+  setStatus('로그아웃되었습니다.');
+  await fetchProperties();
+};
+
+const specFields={
+  location:'sLocation',
+  area:'sArea',
+  usage:'sUsage',
+  floor:'sFloor',
+  approval:'sApproval',
+  parking:'sParking',
+  maint:'sMaint',
+  dir:'sDir',
+  movein:'sMovein',
+  rooms:'sRooms'
+};
+
+function clearForm(){
+  [
+    'fNumber','fTitle','fMeta','fDeposit','fRent',
+    'fArea','fPrice','fPremium','fDesc',
+    ...Object.values(specFields)
+  ].forEach(id=>el(id).value='');
+
+  el('fType').selectedIndex=0;
+  el('aName').value='한혜리 대표 공인중개사';
+  el('aPhone').value='010-3077-1519';
+  el('fPhotoFiles').value='';
+  el('aPhotoFile').value='';
+
+  currentPhotos=[];
+  currentAgentPhoto='';
+  editingId=null;
+
+  renderThumbs();
+  renderAgentPreview();
+
+  el('saveBtn').textContent='매물 등록하기';
+  el('cancelBtn').hidden=true;
+}
+
+async function uploadSingleFile(file,prefix='prop'){
+  if(!file.type.startsWith('image/')){
+    throw new Error('이미지 파일만 등록할 수 있습니다.');
+  }
+
+  const ext=(file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g,'');
+  const path=`${prefix}-${crypto.randomUUID()}.${ext}`;
+
+  const {error}=await supabase.storage
+    .from(BUCKET_NAME)
+    .upload(path,file,{cacheControl:'3600',upsert:false});
+
+  if(error)throw error;
+
+  const {data}=supabase.storage
+    .from(BUCKET_NAME)
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+el('saveBtn').onclick=async()=>{
+  if(!currentUser){
+    setStatus('먼저 관리자 로그인을 해주세요.',true);
+    return;
+  }
+
+  const title=el('fTitle').value.trim();
+
+  if(!title){
+    setStatus('매물 제목을 입력해주세요.',true);
+    return;
+  }
+
+  for(const id of ['fDeposit','fRent','fArea']){
+    if(el(id).value!=='' && numberValue(id)===null){
+      setStatus('가격과 면적은 0 이상의 숫자로 입력해주세요.',true);
+      return;
+    }
+  }
+
+  el('saveBtn').disabled=true;
+
+  try{
+    const photos=[...currentPhotos];
+    const files=Array.from(el('fPhotoFiles').files || []);
+
+    for(let i=0;i<files.length;i++){
+      setStatus(`사진 업로드 중 (${i+1}/${files.length})`);
+      photos.push(await uploadSingleFile(files[i]));
+    }
+
+    let agentPhoto=currentAgentPhoto;
+    const agentFile=el('aPhotoFile').files[0];
+
+    if(agentFile){
+      setStatus('담당자 사진 업로드 중...');
+      agentPhoto=await uploadSingleFile(agentFile,'agent');
+    }
+
+    const specs={};
+    Object.entries(specFields).forEach(([key,id])=>{
+      specs[key]=el(id).value.trim();
+    });
+
+    const agent={
+      name:el('aName').value.trim(),
+      phone:el('aPhone').value.trim(),
+      photo:agentPhoto
+    };
+
+    const deposit=numberValue('fDeposit');
+    const rent=numberValue('fRent');
+    const area=numberValue('fArea');
+
+    let price=el('fPrice').value.trim();
+
+    if(el('fType').value!=='상가 매매' && deposit!==null && rent!==null){
+      price=`보증금 ${formatNumber(deposit)} / 월세 ${formatNumber(rent)} (만원)`;
+    }
+
+    const payload={
+      type:el('fType').value,
+      title,
+      meta:el('fMeta').value.trim(),
+      price,
+      premium:el('fPremium').value.trim(),
+      deposit_manwon:deposit,
+      rent_manwon:rent,
+      area_pyeong:area,
+      photo:JSON.stringify(photos),
+      description:packDescription(specs,agent,el('fDesc').value.trim())
+    };
+
+    setStatus('매물 저장 중...');
+
+    const result=editingId!==null
+      ? await supabase.from(TABLE_NAME).update(payload).eq('id',editingId).select('id,property_no').single()
+      : await supabase.from(TABLE_NAME).insert(payload).select('id,property_no').single();
+
+    if(result.error)throw result.error;
+
+    setStatus(`저장 완료! 매물번호: ${result.data.property_no || '미부여'}`);
+
+    clearForm();
+    await fetchProperties();
+
+  }catch(error){
+    setStatus('저장 실패: '+error.message,true);
+  }finally{
+    el('saveBtn').disabled=false;
+  }
+};
+
+el('cancelBtn').onclick=clearForm;
+
+function renderAdminList(){
+  if(!currentUser)return;
+
+  const q=el('adminSearch').value.trim().toLowerCase();
+
+  const list=items.filter(x=>
+    `${x.property_no || ''} ${x.title || ''}`.toLowerCase().includes(q)
+  );
+
+  el('adminListings').innerHTML=list.length
+    ? list.map(x=>`
+      <div class="adminitem">
+        <div>
+          <strong>${safe(x.property_no || '미부여')}</strong><br>
+          ${safe(x.title)}<br>
+          <span class="meta">${safe(displayPrice(x))}</span>
+        </div>
+        <div>
+          <button data-edit="${safe(x.id)}">수정</button>
+          <button data-delete="${safe(x.id)}">삭제</button>
+        </div>
+      </div>`).join('')
+    : '<p class="meta">등록된 매물이 없습니다.</p>';
+
+  el('adminListings').querySelectorAll('[data-edit]').forEach(b=>{
+    b.onclick=()=>editProperty(b.dataset.edit);
+  });
+
+  el('adminListings').querySelectorAll('[data-delete]').forEach(b=>{
+    b.onclick=()=>deleteProperty(b.dataset.delete);
+  });
+}
+
+el('adminSearch').oninput=renderAdminList;
+
+function editProperty(id){
+  const x=items.find(v=>String(v.id)===String(id));
+  if(!x)return;
+
+  editingId=x.id;
+
+  el('fNumber').value=x.property_no || '';
+  el('fType').value=x.type || '상가 임대';
+  el('fTitle').value=x.title || '';
+  el('fMeta').value=x.meta || '';
+  el('fDeposit').value=getDeposit(x) ?? '';
+  el('fRent').value=getRent(x) ?? '';
+  el('fArea').value=getArea(x) ?? '';
+  el('fPrice').value=x.price || '';
+  el('fPremium').value=x.premium || '';
+  el('fDesc').value=x.cleanDesc || '';
+
+  Object.entries(specFields).forEach(([key,id])=>{
+    el(id).value=x.specs[key] || '';
+  });
+
+  el('aName').value=x.agent.name || '';
+  el('aPhone').value=x.agent.phone || '';
+
+  currentPhotos=[...x.photos];
+  currentAgentPhoto=validUrl(x.agent.photo);
+
+  el('fPhotoFiles').value='';
+  el('aPhotoFile').value='';
+
+  renderThumbs();
+  renderAgentPreview();
+
+  el('saveBtn').textContent='수정 내용 저장';
+  el('cancelBtn').hidden=false;
+
+  document.querySelector('.admin details').open=true;
+  el('editorBox').scrollIntoView({behavior:'smooth'});
+}
+
+async function deleteProperty(id){
+  if(!currentUser)return;
+  if(!confirm('이 매물을 삭제하시겠습니까?'))return;
+
+  const {data,error}=await supabase
+    .from(TABLE_NAME)
+    .delete()
+    .eq('id',id)
+    .select('id');
+
+  if(error || !data?.length){
+    setStatus('삭제 실패: '+(error?.message || '삭제 권한을 확인해주세요.'),true);
+    return;
+  }
+
+  if(String(editingId)===String(id))clearForm();
+
+  setStatus('매물이 삭제되었습니다.');
+  await fetchProperties();
+}
+
+async function loadBlog(){
+  try{
+    const res=await fetch('/api/blog');
+
+    if(!res.ok)throw new Error('블로그 연결 오류');
+
+    const data=await res.json();
+    const posts=Array.isArray(data) ? data : data.posts || [];
+
+    const valid=posts.filter(p=>{
+      try{
+        const u=new URL(p.link);
+        return u.protocol==='https:' &&
+          ['blog.naver.com','m.blog.naver.com'].includes(u.hostname);
+      }catch{
+        return false;
+      }
+    });
+
+    el('blogPosts').innerHTML=valid.length
+      ? valid.slice(0,6).map(p=>`
+        <a class="blogitem" href="${safe(p.link)}" target="_blank" rel="noopener">
+          <span>케이부동산 네이버 블로그</span>
+          <strong>${safe(p.title)}</strong>
+          <span>게시글 자세히 보기 →</span>
+        </a>`).join('')
+      : '<div class="empty">최신 게시글은 네이버 블로그에서 확인해주세요.</div>';
+
+  }catch(error){
+    el('blogPosts').innerHTML=`
+      <div class="empty">
+        <a href="https://blog.naver.com/hanel2817" target="_blank" rel="noopener">
+          한소장의 네이버 블로그 방문하기 →
+        </a>
+      </div>`;
+  }
+}
+
+async function init(){
+  renderAgentPreview();
+
+  const {data}=await supabase.auth.getSession();
+
+  currentUser=data?.session?.user || null;
+
+  updateAuthUI();
+  await fetchProperties();
+}
+
+loadBlog();
+init();
+
 </script>
-</body></html>
+</body>
+</html>
