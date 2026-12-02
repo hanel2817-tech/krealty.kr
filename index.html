@@ -2499,6 +2499,754 @@ compactHeroStyle.textContent = `
 
 document.head.appendChild(compactHeroStyle);
 
+
+/* K REALTY 고객 상담 통합 */
+
+document.querySelector('.hero h1').innerHTML =
+  '평택·고덕·서정리·송탄 상가 전문<br>성공적인 창업의 시작을 함께합니다.';
+
+document.querySelector('.hero p').innerHTML =
+  '상가 임대·매매부터 권리금 양도양수까지,<br>상권과 입지를 분석하여 고객에게 맞는 공간을 제안합니다.';
+
+const customerStyle = document.createElement('style');
+
+customerStyle.textContent = `
+.hero{padding:36px 0}
+.hero h1{font-size:clamp(24px,3.4vw,40px)}
+.customer-shortcuts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+.customer-shortcuts button{
+  background:#f6f4ef;
+  color:#203c32;
+  border:1px solid #ddd8cc;
+  padding:18px 8px;
+  font-weight:800;
+}
+.customer-shortcuts small{
+  display:block;
+  font-weight:400;
+  color:#758078;
+}
+.customer-panel{
+  width:min(460px,100%);
+  max-height:90dvh;
+  overflow:auto;
+  background:white;
+  padding:24px;
+  border-radius:10px;
+}
+.customer-panel h2{
+  margin:10px 0;
+  color:#203c32;
+  font-size:24px;
+  letter-spacing:-.05em;
+}
+.customer-panel label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:12px 0 5px;
+}
+.customer-panel input,
+.customer-panel textarea{
+  font-size:16px;
+}
+.customer-panel textarea{
+  min-height:95px;
+}
+.customer-submit{
+  width:100%;
+  background:#203c32;
+  color:white;
+  padding:14px;
+  border:0;
+  margin-top:16px;
+  font-weight:800;
+}
+.customer-privacy{
+  font-size:11px;
+  color:#66736a;
+  background:#f6f4ef;
+  padding:12px;
+  margin-top:15px;
+}
+.customer-consent{
+  display:flex!important;
+  align-items:center;
+  gap:8px;
+}
+.customer-consent input{
+  width:auto;
+}
+.customer-close{
+  float:right;
+  border:0;
+  background:none;
+  font-size:22px;
+}
+#customerModal{z-index:1100}
+.customer-record{
+  padding:16px 0;
+  border-bottom:1px solid #ddd;
+  overflow-wrap:anywhere;
+}
+.customer-record p{
+  white-space:pre-wrap;
+  font-size:13px;
+}
+.customer-record select{
+  max-width:180px;
+}
+.customer-record a{
+  display:inline-block;
+  padding:8px 12px;
+  background:#203c32;
+  color:white;
+  margin:8px 5px 8px 0;
+}
+.search-toggle{
+  width:100%;
+  background:#f6f4ef;
+  border:1px solid #ddd;
+  padding:10px;
+  margin-bottom:10px;
+  color:#203c32;
+  font-weight:700;
+}
+.customer-pages{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:15px;
+}
+@media(max-width:760px){
+  .hero{padding:19px 0}
+  .hero h1{font-size:21px;margin:8px 0}
+  .hero p{font-size:11px}
+  .hero .actions{margin-top:10px}
+  #listings{padding-top:14px}
+  .customer-shortcuts{gap:6px}
+  .customer-shortcuts button{
+    font-size:12px;
+    padding:12px 4px;
+  }
+  .customer-shortcuts small{
+    font-size:10px;
+  }
+  .customer-panel{padding:18px}
+}
+`;
+
+document.head.appendChild(customerStyle);
+
+/* 모바일 상세 검색 접기 */
+
+const searchBox =
+  document.querySelector('.searchbox');
+
+const searchToggle =
+  document.createElement('button');
+
+searchToggle.className = 'search-toggle';
+searchToggle.type = 'button';
+searchToggle.textContent = '상세 조건 검색 ▼';
+
+searchBox.before(searchToggle);
+
+searchBox.hidden =
+  window.matchMedia('(max-width:760px)').matches;
+
+searchToggle.textContent = searchBox.hidden
+  ? '상세 조건 검색 ▼'
+  : '상세 조건 접기 ▲';
+
+searchToggle.onclick = ()=>{
+  searchBox.hidden = !searchBox.hidden;
+
+  searchToggle.textContent = searchBox.hidden
+    ? '상세 조건 검색 ▼'
+    : '상세 조건 접기 ▲';
+};
+
+/* 간편 상담 메뉴 */
+
+el('publicListings').insertAdjacentHTML(
+  'afterend',`
+  <div class="customer-shortcuts">
+    <button data-request="listing">
+      간편 매물 접수
+      <small>내 상가 내놓기</small>
+    </button>
+    <button data-request="matching">
+      맞춤 매물 요청
+      <small>원하는 상가 찾기</small>
+    </button>
+    <button data-request="question">
+      자유게시판
+      <small>비공개 문의</small>
+    </button>
+  </div>
+`);
+
+document.querySelector('.hero .actions')
+.insertAdjacentHTML('beforeend',`
+  <button class="btn"
+    style="background:transparent;color:white"
+    data-request="listing">
+    간편 매물 접수
+  </button>
+`);
+
+document.querySelector('.links')
+.insertAdjacentHTML('beforeend',`
+  <a href="#contact" data-request="listing">
+    매물 접수
+  </a>
+  <a href="#contact" data-request="question">
+    자유게시판
+  </a>
+`);
+
+/* 고객 상담 팝업 */
+
+document.body.insertAdjacentHTML('beforeend',`
+<div class="modal" id="customerModal" hidden>
+  <div class="customer-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="customerTitle">
+
+    <button class="customer-close"
+      id="customerClose"
+      aria-label="닫기">×</button>
+
+    <div class="kicker">K REALTY CONSULTING</div>
+
+    <h2 id="customerTitle"></h2>
+    <p class="meta" id="customerSubtitle"></p>
+
+    <form id="customerForm">
+
+      <label for="customerName">성함 *</label>
+      <input id="customerName"
+        maxlength="30"
+        autocomplete="name"
+        placeholder="성함을 입력해주세요"
+        required>
+
+      <label for="customerPhone">연락처 *</label>
+      <input id="customerPhone"
+        type="tel"
+        maxlength="20"
+        autocomplete="tel"
+        placeholder="010-0000-0000"
+        required>
+
+      <label for="customerRegion">지역</label>
+      <input id="customerRegion"
+        maxlength="100"
+        placeholder="예: 고덕, 서정리, 송탄">
+
+      <label for="customerContent"
+        id="customerContentLabel">
+        문의 내용 *
+      </label>
+
+      <textarea id="customerContent"
+        maxlength="2000"
+        required></textarea>
+
+      <div hidden aria-hidden="true">
+        <input id="customerWebsite"
+          tabindex="-1"
+          autocomplete="off">
+      </div>
+
+      <div class="customer-privacy">
+        <strong>개인정보 수집 및 이용 안내</strong><br>
+        수집 항목: 성함, 연락처, 상담 내용<br>
+        이용 목적: 매물 중개 및 상담 연락<br>
+        보유 기간: 상담 종료 후 6개월<br>
+        동의를 거부할 수 있으나,
+        미동의 시 온라인 접수가 제한됩니다.<br>
+        개인정보 문의: 010-3077-1519
+      </div>
+
+      <label class="customer-consent">
+        <input type="checkbox"
+          id="customerConsent" required>
+        개인정보 수집 및 이용에 동의합니다.
+      </label>
+
+      <button type="submit"
+        class="customer-submit"
+        id="customerSubmit">
+        상담 접수하기
+      </button>
+
+      <p class="meta"
+        id="customerMessage"
+        role="status"></p>
+
+    </form>
+  </div>
+</div>
+`);
+
+let requestCategory = 'matching';
+
+const requestSettings = {
+  listing:{
+    title:'소중한 공간, 케이에 맡겨주세요.',
+    subtitle:'접수 내용은 담당자만 확인할 수 있습니다.',
+    label:'매물 정보 *',
+    placeholder:'소재지, 층수, 면적, 보증금, 월세 등 편하게 남겨주세요.'
+  },
+  matching:{
+    title:'어떤 상가를 찾고 계세요?',
+    subtitle:'원하시는 조건을 남겨주시면 맞춤 매물을 찾아드립니다.',
+    label:'희망 매물 조건 *',
+    placeholder:'희망 업종, 보증금, 월세, 면적 등을 남겨주세요.'
+  },
+  question:{
+    title:'한소장에게 무엇이든 물어보세요.',
+    subtitle:'작성하신 문의는 공개되지 않으며 담당자만 확인합니다.',
+    label:'궁금하신 내용 *',
+    placeholder:'부동산에 대해 궁금한 내용을 편하게 남겨주세요.'
+  }
+};
+
+let popupShown = false;
+
+function markPopupShown(){
+  popupShown = true;
+  try{
+    sessionStorage.setItem(
+      'krealty-popup-shown','1'
+    );
+  }catch{}
+}
+
+function openCustomerRequest(category){
+
+  if(!requestSettings[category])return;
+
+  requestCategory = category;
+
+  const setting = requestSettings[category];
+
+  el('customerForm').reset();
+
+  el('customerTitle').textContent =
+    setting.title;
+
+  el('customerSubtitle').textContent =
+    setting.subtitle;
+
+  el('customerContentLabel').textContent =
+    setting.label;
+
+  el('customerContent').placeholder =
+    setting.placeholder;
+
+  el('customerMessage').textContent = '';
+
+  el('customerModal').hidden = false;
+
+  document.body.style.overflow = 'hidden';
+
+  markPopupShown();
+}
+
+function closeCustomerRequest(){
+
+  el('customerModal').hidden = true;
+
+  if(el('detailModal').hidden){
+    document.body.style.overflow = '';
+  }
+}
+
+document.querySelectorAll('[data-request]')
+.forEach(button=>{
+
+  button.onclick = e=>{
+    e.preventDefault();
+    openCustomerRequest(button.dataset.request);
+  };
+
+});
+
+el('customerClose').onclick =
+  closeCustomerRequest;
+
+el('customerModal').onclick = e=>{
+  if(e.target === el('customerModal')){
+    closeCustomerRequest();
+  }
+};
+
+document.addEventListener('keydown',e=>{
+  if(e.key === 'Escape' &&
+     !el('customerModal').hidden){
+    closeCustomerRequest();
+  }
+});
+
+/* 10초 체류 시 맞춤 매물 팝업 */
+
+let visibleSeconds = 0;
+
+const popupTimer = setInterval(()=>{
+
+  if(document.hidden)return;
+
+  let seen = popupShown;
+
+  try{
+    seen = seen ||
+      sessionStorage.getItem(
+        'krealty-popup-shown'
+      ) === '1';
+  }catch{}
+
+  if(seen || currentUser){
+    clearInterval(popupTimer);
+    return;
+  }
+
+  visibleSeconds++;
+
+  if(visibleSeconds < 10)return;
+
+  if(!el('detailModal').hidden ||
+     !el('photoModal').hidden ||
+     !el('customerModal').hidden ||
+     document.querySelector('.admin details').open){
+    return;
+  }
+
+  openCustomerRequest('matching');
+
+  clearInterval(popupTimer);
+
+},1000);
+
+/* 서버로 고객 접수 전송 */
+
+el('customerForm').onsubmit = async e=>{
+
+  e.preventDefault();
+
+  const button = el('customerSubmit');
+
+  if(button.disabled)return;
+
+  const name =
+    el('customerName').value.trim();
+
+  const phone =
+    el('customerPhone').value.replace(/\D/g,'');
+
+  const region =
+    el('customerRegion').value.trim();
+
+  const content =
+    el('customerContent').value.trim();
+
+  if(!name || !content ||
+     !/^01[016789]\d{7,8}$/.test(phone)){
+
+    el('customerMessage').textContent =
+      '성함, 휴대폰 번호 및 문의 내용을 확인해주세요.';
+
+    return;
+  }
+
+  if(!el('customerConsent').checked)return;
+
+  button.disabled = true;
+
+  button.textContent = '접수 중입니다...';
+
+  try{
+
+    const response = await fetch('/api/request',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({
+        category:requestCategory,
+        name,
+        phone,
+        content:(region
+          ? '희망 지역: '+region+'\n'
+          : '')+content,
+        consent:true,
+        website:el('customerWebsite').value
+      })
+    });
+
+    if(!response.ok){
+      throw new Error('접수 오류');
+    }
+
+    el('customerForm').reset();
+
+    el('customerMessage').textContent =
+      '접수가 완료되었습니다. 담당자가 확인 후 연락드리겠습니다.';
+
+  }catch{
+
+    el('customerMessage').textContent =
+      '접수하지 못했습니다. 잠시 후 다시 시도하거나 전화로 문의해주세요.';
+
+  }finally{
+
+    button.disabled = false;
+
+    button.textContent = '상담 접수하기';
+
+  }
+};
+
+/* 관리자 고객 접수 관리 */
+
+el('editorBox').insertAdjacentHTML('beforeend',`
+<div class="formsec">
+  <h4>고객 상담 접수 관리</h4>
+
+  <input id="customerSearch"
+    placeholder="성함, 연락처, 문의 내용 검색">
+
+  <select id="customerFilter"
+    style="margin-top:8px">
+    <option value="">전체 접수</option>
+    <option value="new">미확인</option>
+    <option value="contacted">연락 완료</option>
+    <option value="progress">상담 진행</option>
+    <option value="done">상담 완료</option>
+  </select>
+
+  <p class="meta" id="customerCount"></p>
+
+  <div id="customerRecords"></div>
+
+  <div class="customer-pages">
+    <button class="adminbtn"
+      id="customerPrev">이전</button>
+    <span id="customerPage"></span>
+    <button class="adminbtn"
+      id="customerNext">다음</button>
+  </div>
+</div>
+`);
+
+const categoryNames = {
+  listing:'간편 매물 접수',
+  matching:'맞춤 매물 요청',
+  question:'비공개 자유게시판'
+};
+
+const customerStatuses = {
+  new:'미확인',
+  contacted:'연락 완료',
+  progress:'상담 진행',
+  done:'상담 완료'
+};
+
+let customerPage = 0;
+let customerLoadSequence = 0;
+
+async function loadCustomerRecords(){
+
+  const sequence = ++customerLoadSequence;
+
+  if(!currentUser){
+
+    el('customerRecords').replaceChildren();
+
+    el('customerCount').textContent = '';
+
+    return;
+  }
+
+  const q = el('customerSearch').value
+    .trim().replace(/[^가-힣a-zA-Z0-9\s]/g,'');
+
+  const status = el('customerFilter').value;
+
+  let query = supabase
+    .from('customer_requests')
+    .select('*',{count:'exact'})
+    .order('created_at',{ascending:false});
+
+  if(status)query = query.eq('status',status);
+
+  if(q){
+    query = query.or(
+      `name.ilike.%${q}%,phone.ilike.%${q}%,content.ilike.%${q}%`
+    );
+  }
+
+  const {data,error,count} = await query.range(
+    customerPage*10,
+    customerPage*10+9
+  );
+
+  if(!currentUser ||
+     sequence !== customerLoadSequence)return;
+
+  if(error){
+
+    el('customerRecords').textContent =
+      '고객 접수 조회 권한 또는 연결을 확인해주세요.';
+
+    return;
+  }
+
+  el('customerCount').textContent =
+    '총 '+count+'건';
+
+  el('customerPage').textContent =
+    (customerPage+1)+' / '+
+    Math.max(1,Math.ceil(count/10));
+
+  el('customerPrev').disabled =
+    customerPage === 0;
+
+  el('customerNext').disabled =
+    (customerPage+1)*10 >= count;
+
+  el('customerRecords').innerHTML =
+    (data || []).map(r=>`
+    <div class="customer-record">
+
+      <span class="tag">
+        ${safe(categoryNames[r.category])}
+      </span>
+
+      <h4>${safe(r.name)} 고객님</h4>
+
+      <div>${safe(r.phone)}</div>
+
+      <div class="meta">
+        ${safe(new Date(r.created_at)
+          .toLocaleString('ko-KR'))}
+      </div>
+
+      <p>${safe(r.content)}</p>
+
+      <a href="tel:${safe(r.phone.replace(/\D/g,''))}">
+        전화하기
+      </a>
+
+      <a href="sms:${safe(r.phone.replace(/\D/g,''))}">
+        문자 보내기
+      </a>
+
+      <div class="meta">
+        알림톡: ${safe(r.notification_status)}
+      </div>
+
+      <select data-customer-id="${safe(r.id)}">
+        ${Object.entries(customerStatuses)
+          .map(([key,label])=>`
+          <option value="${key}"
+            ${key===r.status?'selected':''}>
+            ${label}
+          </option>
+        `).join('')}
+      </select>
+
+    </div>
+  `).join('') || '접수 내역이 없습니다.';
+
+  el('customerRecords')
+  .querySelectorAll('[data-customer-id]')
+  .forEach(select=>{
+
+    select.onchange = async()=>{
+
+      const {error} = await supabase
+        .from('customer_requests')
+        .update({status:select.value})
+        .eq('id',select.dataset.customerId);
+
+      if(error)alert('상담 상태 변경 실패');
+
+      loadCustomerRecords();
+
+    };
+
+  });
+
+}
+
+let customerSearchTimer;
+
+el('customerSearch').oninput = ()=>{
+
+  clearTimeout(customerSearchTimer);
+
+  customerSearchTimer = setTimeout(()=>{
+    customerPage = 0;
+    loadCustomerRecords();
+  },350);
+
+};
+
+el('customerFilter').onchange = ()=>{
+  customerPage = 0;
+  loadCustomerRecords();
+};
+
+el('customerPrev').onclick = ()=>{
+  if(customerPage>0)customerPage--;
+  loadCustomerRecords();
+};
+
+el('customerNext').onclick = ()=>{
+  customerPage++;
+  loadCustomerRecords();
+};
+
+const originalAuthUpdate = updateAuthUI;
+
+updateAuthUI = function(){
+
+  originalAuthUpdate();
+
+  if(!currentUser){
+
+    customerLoadSequence++;
+
+    el('customerRecords').replaceChildren();
+
+    el('customerSearch').value = '';
+
+    el('customerCount').textContent = '';
+
+    customerPage = 0;
+
+  }else{
+
+    loadCustomerRecords();
+
+  }
+};
+
+setInterval(()=>{
+  if(currentUser && !document.hidden){
+    loadCustomerRecords();
+  }
+},60000);
+
 init();
 
 </script>
