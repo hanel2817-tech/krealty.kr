@@ -24,28 +24,30 @@ module.exports = async function(req, res) {
       ...xml.matchAll(
         /<item\b[^>]*>([\s\S]*?)<\/item>/gi
       )
-    ].slice(0, 6).map(m => {
+    ].map(m => {
       const get = k => decode(
         m[1].match(
           new RegExp(
-            '<' + k + '[^>]*>([\\s\\S]*?)</' + k + '>',
-            'i'
+            '<' + k + '[^>]*>([\\s\\S]*?)</' +
+            k + '>', 'i'
           )
         )?.[1] || ''
       ).trim();
 
       return {
         title: get('title'),
-        link: get('link')
+        link: get('link'),
+        description: get('description'),
+        pubDate: get('pubDate')
       };
     }).filter(x =>
       x.title &&
-      /^https:\/\/blog\.naver\.com\//i.test(x.link)
+      /^https:\/\/(m\.)?blog\.naver\.com\//i.test(x.link)
     );
 
     res.setHeader(
       'Cache-Control',
-      's-maxage=600, stale-while-revalidate=3600'
+      's-maxage=300, stale-while-revalidate=600'
     );
 
     res.status(200).json(rows);
