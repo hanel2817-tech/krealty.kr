@@ -1,6 +1,5 @@
 
 
-
 <!doctype html>
 <html lang="ko">
 <head>
@@ -1933,18 +1932,20 @@ async function lookupPublicAddress(raw){
 }
 
 async function resolveAdminAddress(){
-  const raw=el('krPrivateAddress').value.trim();
-  const manual=publicMapAddress(el('sLocation').value);
-  if(!raw){if(manual)return {publicAddress:manual,privateAddress:''};throw Error('실제 주소 또는 공개용 동 주소를 입력해주세요.');}
-  setStatus('공개용 동 주소 확인 중...');
-  try{
-    const region=await lookupPublicAddress(raw);
-    el('sLocation').value=region;
-    return {publicAddress:region,privateAddress:raw};
-  }catch(error){
-    if(manual && confirm('자동 주소 변환에 실패했습니다. 공개용 소재지 '+manual+'로 저장할까요?'))return {publicAddress:manual,privateAddress:raw};
-    throw Error('주소 자동 변환 실패: 실제 주소를 확인하거나 공개용 소재지에 동·읍·면·리 주소를 직접 입력해주세요.');
+  const raw=el('sLocation').value.trim();
+  const detail=el('krAddressDetail').value.trim();
+  if(!raw)throw Error('소재지를 입력하거나 주소 검색을 이용해주세요.');
+  let region=selectedRegion && selectedBase===raw ? selectedRegion : '';
+  if(!region){
+    setStatus('공개용 동 주소 확인 중...');
+    try{region=publicMapAddress(raw)||await lookupPublicAddress(raw);}
+    catch(error){
+      region=publicMapAddress(prompt('자동 변환 실패. 공개용 시·군·구 및 동 주소를 입력해주세요.')||'');
+      if(!region)throw Error('공개용 동 주소를 확인해주세요.');
+    }
   }
+  el('krPublicPreview').textContent=region;
+  return {publicAddress:region,privateAddress:[raw,detail].filter(Boolean).join(' ')};
 }
 
 async function showPropertyMap(address,container,status){
@@ -2470,32 +2471,55 @@ compactHeroStyle.textContent = `
 document.head.appendChild(compactHeroStyle);
 
 import {setupCustomer} from './customer.js';
-const privateField=document.createElement('div');
-privateField.className='field full';
-privateField.innerHTML='<label>실제 주소 (관리자 전용)</label><input id="krPrivateAddress" placeholder="도로명 또는 지번 주소"><button type="button" class="adminbtn light" id="krConvertAddress" style="margin-top:6px">공개용 동 주소 확인</button><p class="meta">저장할 때 자동으로 법정동 주소로 변환합니다.</p>';
-const publicField=el('sLocation').parentElement;
-publicField.before(privateField);
-publicField.querySelector('label').textContent='공개용 소재지 (자동 변환 / 직접 수정 가능)';
-el('krPrivateAddress').addEventListener('input',()=>{el('sLocation').value='';});
-el('krConvertAddress').onclick=async()=>{
-  const raw=el('krPrivateAddress').value.trim();
-  if(!raw){setStatus('실제 주소를 입력해주세요.',true);return;}
-  try{const region=await lookupPublicAddress(raw);if(el('krPrivateAddress').value.trim()===raw){el('sLocation').value=region;setStatus('공개용 소재지: '+region);}}
-  catch(error){setStatus('주소 변환 실패. 공개용 동 주소를 직접 입력해주세요.',true);}
+let selectedRegion='', selectedBase='';
+const addressField=el('sLocation').parentElement;
+addressField.classList.add('full');
+addressField.querySelector('label').textContent='소재지 (실제 주소 · 관리자 전용)';
+el('sLocation').placeholder='주소 검색 또는 도로명·지번 주소 입력';
+addressField.insertAdjacentHTML('beforeend',`<button type="button" class="adminbtn" id="krAddressSearch" style="margin:8px 0">주소 검색</button><label for="krAddressDetail">상세 주소 (선택)</label><input id="krAddressDetail" placeholder="예: 2층 201호"><p class="meta">홈페이지 공개 소재지: <strong id="krPublicPreview">저장 시 자동 확인</strong></p>`);
+let postcodePromise;
+function loadPostcode(){
+  if(window.daum?.Postcode)return Promise.resolve();
+  if(!postcodePromise)postcodePromise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    script.onload=()=>window.daum?.Postcode?resolve():reject(Error('주소 검색 연결 실패'));
+    script.onerror=()=>reject(Error('주소 검색 연결 실패'));
+    document.head.appendChild(script);
+  }).catch(e=>{postcodePromise=null;throw e;});
+  return postcodePromise;
+}
+el('sLocation').addEventListener('input',()=>{selectedRegion='';selectedBase='';el('krPublicPreview').textContent='저장 시 자동 확인';});
+el('krAddressSearch').onclick=async()=>{
+  try{
+    await loadPostcode();
+    new window.daum.Postcode({oncomplete:data=>{
+      if(!currentUser)return;
+      const base=data.address;
+      const region=publicMapAddress([data.sido,data.sigungu,data.bname].filter(Boolean).join(' '));
+      el('sLocation').value=base;el('krAddressDetail').value='';
+      selectedBase=base;selectedRegion=region;
+      el('krPublicPreview').textContent=region||'저장 시 자동 확인';
+      el('krAddressDetail').focus();
+    }}).open();
+  }catch(error){setStatus('주소 검색 실패. 직접 입력할 수 있습니다.',true);}
 };
-const originalClear=clearForm;clearForm=function(){originalClear();el('krPrivateAddress').value='';};
+const originalClear=clearForm;clearForm=function(){originalClear();selectedRegion='';selectedBase='';el('krAddressDetail').value='';el('krPublicPreview').textContent='저장 시 자동 확인';};
 const originalEdit=editProperty;editProperty=async function(id){
   originalEdit(id);
   const old=el('sLocation').value.trim();
-  el('krPrivateAddress').value=publicMapAddress(old)?'':old;
-  if(!publicMapAddress(old))el('sLocation').value='';
+  selectedRegion='';selectedBase='';el('krAddressDetail').value='';
+  el('krPublicPreview').textContent=publicMapAddress(old)||'저장 시 자동 확인';
   el('saveBtn').disabled=true;
   try{
     const {data,error}=await supabase.from('kr_private_addresses').select('address').eq('property_id',String(id)).maybeSingle();
     if(error)throw error;
-    if(String(editingId)===String(id)&&currentUser&&data?.address)el('krPrivateAddress').value=data.address;
+    if(String(editingId)===String(id)&&currentUser){
+      if(data?.address)el('sLocation').value=data.address;
+      selectedBase=el('sLocation').value.trim();selectedRegion=publicMapAddress(old);
+    }
   }catch(error){setStatus('비공개 주소 조회 실패: '+error.message,true);return;}
-  el('saveBtn').disabled=false;
+  finally{el('saveBtn').disabled=false;}
 };
 await init();
 setupCustomer({supabase,el,isAdmin:()=>!!currentUser});
