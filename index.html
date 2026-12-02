@@ -1,14 +1,6 @@
 
 
 
-
-
-
-
-
-
-
-
 <!doctype html>
 <html lang="ko">
 <head>
@@ -818,7 +810,7 @@ function renderPublic(){
         <div class="cardbody">
           <span class="tag">${safe(x.type)}</span>
           <h3>${safe(x.title)}</h3>
-          <div class="meta">${safe(x.meta || x.specs.location || '')}</div>
+          <div class="meta">${safe(x.meta || publicMapAddress(x.specs.location) || '')}</div>
           <div class="price">${safe(displayPrice(x))}</div>
           <div class="premium">권리금 : ${safe(x.premium || '문의')}</div>
           <div class="meta">${getArea(x)!==null ? '전용 '+safe(getArea(x))+'평' : ''}</div>
@@ -842,7 +834,7 @@ function renderPublic(){
 
 function buildSpecTable(specs){
   const rows = [
-    ['소재지',specs.location],
+    ['소재지',publicMapAddress(specs.location) || '담당자 문의'],
     ['면적',specs.area],
     ['건축물 용도',specs.usage],
     ['총 층 / 해당 층',specs.floor],
@@ -912,9 +904,6 @@ function renderDetail(){
       ${buildSpecTable(x.specs)}
       <h3>매물 상세 설명</h3>
       <div class="desc">${safe(x.cleanDesc)}</div>
-      ${address ? `
-        <a class="mapbtn" href="https://map.kakao.com/link/search/${encodeURIComponent(address)}" target="_blank" rel="noopener">카카오맵에서 매물 위치 검색</a>
-      ` : ''}
       ${buildAgentCard(x.agent)}
       <p class="meta">케이(K)부동산 공인중개사사무소<br>
       대표 한혜리 · 등록번호 41220-2026-10011<br>
@@ -1103,6 +1092,7 @@ function clearForm(){
   renderThumbs();
   renderAgentPreview();
 
+  el('saveBtn').disabled=false;
   el('saveBtn').textContent='매물 등록하기';
   el('cancelBtn').hidden=true;
 }
@@ -1151,6 +1141,7 @@ el('saveBtn').onclick=async()=>{
   el('saveBtn').disabled=true;
 
   try{
+    const resolvedAddress=await resolveAdminAddress();
     const photos=[...currentPhotos];
     const files=Array.from(el('fPhotoFiles').files || []);
 
@@ -1172,7 +1163,8 @@ el('saveBtn').onclick=async()=>{
       specs[key]=el(id).value.trim();
     });
 
-    if(!/^[가-힣\s]+[동읍면리]$/.test(specs.location)||!specs.floor){throw Error('공개 소재지는 동·읍·면·리까지만, 층수도 입력해주세요.');}
+    specs.location=resolvedAddress.publicAddress;
+    if(!publicMapAddress(specs.location)||!specs.floor){throw Error('공개 소재지는 동·읍·면·리까지만, 층수도 입력해주세요.');}
     const agent={
       name:el('aName').value.trim(),
       phone:el('aPhone').value.trim(),
@@ -1209,7 +1201,7 @@ el('saveBtn').onclick=async()=>{
       : await supabase.from(TABLE_NAME).insert(payload).select('id,property_no').single();
 
     if(result.error)throw result.error;
-    const privateAddress=el('krPrivateAddress').value.trim();
+    const privateAddress=resolvedAddress.privateAddress;
     const privateResult=privateAddress?await supabase.from('kr_private_addresses').upsert({property_id:String(result.data.id),address:privateAddress}):await supabase.from('kr_private_addresses').delete().eq('property_id',String(result.data.id));
     if(privateResult.error)throw Error('공개 매물은 저장되었으나 비공개 주소 저장 실패: '+privateResult.error.message);
 
@@ -1918,128 +1910,95 @@ function loadKakaoMapSDK(){
   return mapSDKPromise;
 }
 
-async function showPropertyMap(
-  address,
-  container,
-  status
-){
+function publicMapAddress(value){
+  const text=String(value||'').trim().replace(/\s+/g,' ');
+  return /^[가-힣0-9]+(?: [가-힣0-9]+)+[동읍면리]$/.test(text) && !/(?:^| )\d+/.test(text) ? text : '';
+}
 
-  if(!address){
+async function lookupPublicAddress(raw){
+  const k=await loadKakaoMapSDK();
+  const geocoder=new k.maps.services.Geocoder();
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('주소 검색 시간 초과')),10000);
+    geocoder.addressSearch(raw,(rows,status)=>{
+      clearTimeout(timer);
+      const a=rows?.[0]?.address;
+      if(status!==k.maps.services.Status.OK||!a){reject(Error('주소 검색 실패'));return;}
+      const region=[a.region_1depth_name,a.region_2depth_name,a.region_3depth_name].filter(Boolean).join(' ');
+      const result=publicMapAddress(region);
+      if(!result){reject(Error('법정동 확인 실패'));return;}
+      resolve(result);
+    });
+  });
+}
 
-    status.textContent =
-      '등록된 매물 주소가 없습니다.';
-
-    container.hidden = true;
-    return;
-
-  }
-
+async function resolveAdminAddress(){
+  const raw=el('krPrivateAddress').value.trim();
+  const manual=publicMapAddress(el('sLocation').value);
+  if(!raw){if(manual)return {publicAddress:manual,privateAddress:''};throw Error('실제 주소 또는 공개용 동 주소를 입력해주세요.');}
+  setStatus('공개용 동 주소 확인 중...');
   try{
-
-    const k = await loadKakaoMapSDK();
-
-    if(!container.isConnected)return;
-
-    const geocoder =
-      new k.maps.services.Geocoder();
-
-    geocoder.addressSearch(
-      address,
-      (result,searchStatus)=>{
-
-        if(!container.isConnected)return;
-
-        if(searchStatus !==
-           k.maps.services.Status.OK){
-
-          status.textContent =
-            '정확한 주소를 찾지 못했습니다. '+
-            '카카오맵 검색 버튼을 이용해주세요.';
-
-          container.hidden = true;
-          return;
-
-        }
-
-        const position = new k.maps.LatLng(
-          Number(result[0].y),
-          Number(result[0].x)
-        );
-
-        container.hidden = false;
-
-        const map = new k.maps.Map(
-          container,
-          {
-            center:position,
-            level:6
-          }
-        );
-
-        new k.maps.Circle({map,center:position,radius:500,strokeWeight:2,strokeColor:"#527963",fillColor:"#527963",fillOpacity:0.15});
-
-        requestAnimationFrame(()=>{
-
-          map.relayout();
-          map.setCenter(position);
-
-        });
-
-        status.textContent =
-          '동 단위의 대략적인 위치입니다. 정확한 위치는 담당자에게 문의해주세요.';
-
-      }
-    );
-
+    const region=await lookupPublicAddress(raw);
+    el('sLocation').value=region;
+    return {publicAddress:region,privateAddress:raw};
   }catch(error){
-
-    if(!container.isConnected)return;
-
-    container.hidden = true;
-
-    status.textContent =
-      '지도를 불러오지 못했습니다. '+
-      '카카오맵 검색 버튼을 이용해주세요.';
-
-    console.error(error);
-
+    if(manual && confirm('자동 주소 변환에 실패했습니다. 공개용 소재지 '+manual+'로 저장할까요?'))return {publicAddress:manual,privateAddress:raw};
+    throw Error('주소 자동 변환 실패: 실제 주소를 확인하거나 공개용 소재지에 동·읍·면·리 주소를 직접 입력해주세요.');
   }
+}
+
+async function showPropertyMap(address,container,status){
+  const section=container.parentElement;
+  const roadSection=section.querySelector('.kr-road-section');
+  const roadContainer=section.querySelector('.kr-roadview');
+  const publicAddress=publicMapAddress(address);
+  const fail=()=>{container.hidden=true;roadSection.hidden=true;status.textContent='매물 위치는 담당자에게 문의해주세요.';};
+  if(!publicAddress){fail();return;}
+  try{
+    const k=await loadKakaoMapSDK();
+    if(!container.isConnected)return;
+    const geocoder=new k.maps.services.Geocoder();
+    geocoder.addressSearch(publicAddress,(result,searchStatus)=>{
+      if(!container.isConnected)return;
+      if(searchStatus!==k.maps.services.Status.OK||!result.length){fail();return;}
+      const position=new k.maps.LatLng(Number(result[0].y),Number(result[0].x));
+      container.hidden=false;
+      const map=new k.maps.Map(container,{center:position,level:6});
+      new k.maps.Circle({map,center:position,radius:500,strokeWeight:2,strokeColor:'#527963',strokeOpacity:.8,fillColor:'#527963',fillOpacity:.15});
+      map.addControl(new k.maps.ZoomControl(),k.maps.ControlPosition.RIGHT);
+      requestAnimationFrame(()=>{if(container.isConnected){map.relayout();map.setCenter(position);}});
+      status.textContent='동 단위의 대략적인 위치입니다. 정확한 위치는 담당자에게 문의해주세요.';
+      try{
+        const client=new k.maps.RoadviewClient();
+        client.getNearestPanoId(position,500,panoId=>{
+          if(!roadContainer.isConnected||!panoId)return;
+          try{
+            roadSection.hidden=false;
+            const roadview=new k.maps.Roadview(roadContainer);
+            k.maps.event.addListener(roadview,'init',()=>{if(roadContainer.isConnected)roadview.relayout();});
+            k.maps.event.addListener(roadview,'error',()=>{roadSection.hidden=true;});
+            roadview.setPanoId(panoId,position);
+          }catch(error){roadSection.hidden=true;console.error(error);}
+        });
+      }catch(error){roadSection.hidden=true;console.error(error);}
+    });
+  }catch(error){if(container.isConnected)fail();console.error(error);}
 }
 
 function buildMapSection(x){
-
-  const address = String(
-    x.specs?.location || ''
-  ).trim();
-
-  if(!address)return null;
-
-  const section = document.createElement('div');
-
-  section.className = 'map-section';
-
-  section.innerHTML = `
+  const section=document.createElement('div');
+  section.className='map-section';
+  section.innerHTML=`
     <h3>매물 위치</h3>
-
-    <p class="meta">${safe(address)}</p>
-
     <div class="property-map"></div>
-
-    <p class="map-status">
-      지도를 불러오는 중입니다...
-    </p>
-
-    <a
-      class="mapbtn"
-      href="https://map.kakao.com/link/search/${encodeURIComponent(address)}"
-      target="_blank"
-      rel="noopener"
-    >카카오맵에서 위치 확인</a>
-  `;
-
+    <p class="map-status">지도를 불러오는 중입니다...</p>
+    <div class="kr-road-section" hidden>
+      <h3>주변 상권 로드뷰</h3>
+      <div class="kr-roadview" style="width:100%;height:clamp(240px,45vw,320px);border:1px solid #ddd;border-radius:5px;overflow:hidden"></div>
+      <p class="map-status">주변 상권 참고용 로드뷰입니다. 실제 매물 위치와 다를 수 있습니다.</p>
+    </div>`;
   return section;
 }
-
 
 /* =====================================
    네이버 블로그 자동 연동
@@ -2511,9 +2470,33 @@ compactHeroStyle.textContent = `
 document.head.appendChild(compactHeroStyle);
 
 import {setupCustomer} from './customer.js';
-const privateField=document.createElement('div');privateField.className='field';privateField.innerHTML='<label>실제 주소 (관리자 전용)</label><input id="krPrivateAddress" placeholder="도로명 및 상세 주소">';el('sLocation').parentElement.after(privateField);
+const privateField=document.createElement('div');
+privateField.className='field full';
+privateField.innerHTML='<label>실제 주소 (관리자 전용)</label><input id="krPrivateAddress" placeholder="도로명 또는 지번 주소"><button type="button" class="adminbtn light" id="krConvertAddress" style="margin-top:6px">공개용 동 주소 확인</button><p class="meta">저장할 때 자동으로 법정동 주소로 변환합니다.</p>';
+const publicField=el('sLocation').parentElement;
+publicField.before(privateField);
+publicField.querySelector('label').textContent='공개용 소재지 (자동 변환 / 직접 수정 가능)';
+el('krPrivateAddress').addEventListener('input',()=>{el('sLocation').value='';});
+el('krConvertAddress').onclick=async()=>{
+  const raw=el('krPrivateAddress').value.trim();
+  if(!raw){setStatus('실제 주소를 입력해주세요.',true);return;}
+  try{const region=await lookupPublicAddress(raw);if(el('krPrivateAddress').value.trim()===raw){el('sLocation').value=region;setStatus('공개용 소재지: '+region);}}
+  catch(error){setStatus('주소 변환 실패. 공개용 동 주소를 직접 입력해주세요.',true);}
+};
 const originalClear=clearForm;clearForm=function(){originalClear();el('krPrivateAddress').value='';};
-const originalEdit=editProperty;editProperty=async function(id){originalEdit(id);el('krPrivateAddress').value='';const {data}=await supabase.from('kr_private_addresses').select('address').eq('property_id',String(id)).maybeSingle();if(String(editingId)===String(id)&&currentUser)el('krPrivateAddress').value=data?.address||'';};
+const originalEdit=editProperty;editProperty=async function(id){
+  originalEdit(id);
+  const old=el('sLocation').value.trim();
+  el('krPrivateAddress').value=publicMapAddress(old)?'':old;
+  if(!publicMapAddress(old))el('sLocation').value='';
+  el('saveBtn').disabled=true;
+  try{
+    const {data,error}=await supabase.from('kr_private_addresses').select('address').eq('property_id',String(id)).maybeSingle();
+    if(error)throw error;
+    if(String(editingId)===String(id)&&currentUser&&data?.address)el('krPrivateAddress').value=data.address;
+  }catch(error){setStatus('비공개 주소 조회 실패: '+error.message,true);return;}
+  el('saveBtn').disabled=false;
+};
 await init();
 setupCustomer({supabase,el,isAdmin:()=>!!currentUser});
 
