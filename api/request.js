@@ -121,10 +121,16 @@ module.exports = async (req, res) => {
       'customer_requests',
       'POST',
       {
-        category,
-        name,
-        phone,
-        details,
+     {
+  category,
+  name,
+  phone,
+  title: {
+    listing: '간편 매물 접수',
+    question: '비공개 문의',
+    matching: '맞춤 매물 요청'
+  }[category],
+  details,
         content: Object.entries(details)
           .map(([k, v]) => k + ': ' + v)
           .join('\n'),
