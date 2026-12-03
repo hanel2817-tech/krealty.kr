@@ -24,6 +24,12 @@ module.exports = async (req, res) => {
     const phone = s(b.phone).replace(/[- ]/g, '');
     const d = b.details || {};
 
+    const titles = {
+      listing: '간편 매물 접수',
+      question: '비공개 문의',
+      matching: '맞춤 매물 요청'
+    };
+
     if (
       !['listing', 'question', 'matching'].includes(category) ||
       !name ||
@@ -121,16 +127,11 @@ module.exports = async (req, res) => {
       'customer_requests',
       'POST',
       {
-     {
-  category,
-  name,
-  phone,
-  title: {
-    listing: '간편 매물 접수',
-    question: '비공개 문의',
-    matching: '맞춤 매물 요청'
-  }[category],
-  details,
+        category,
+        name,
+        phone,
+        title: titles[category],
+        details,
         content: Object.entries(details)
           .map(([k, v]) => k + ': ' + v)
           .join('\n'),
@@ -144,7 +145,9 @@ module.exports = async (req, res) => {
 
     try {
       status = await notify(row);
-    } catch {}
+    } catch {
+      console.error('Notification failed');
+    }
 
     try {
       await db(
@@ -154,15 +157,20 @@ module.exports = async (req, res) => {
           notification_status: status
         }
       );
-    } catch {}
+    } catch {
+      console.error('Notification status update failed');
+    }
 
     return res.status(200).json({
       ok: true
     });
+
   } catch (error) {
     console.error('Customer request failed:', {
       name: error.name,
-      message: error.message
+      message: /^Supabase error: \d{3}$/.test(error.message)
+        ? error.message
+        : 'Internal request error'
     });
 
     return res.status(500).json({
