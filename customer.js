@@ -1305,10 +1305,15 @@ async function load(){
               .select('id')
               .single();
 
-          if(error||!updated){
+       if(error){
+  throw Error(
+    error.code + ' / ' + error.message
+  );
+}
 
-            throw Error('저장 권한 또는 연결을 확인해주세요.');
-
+if(!updated){
+  throw Error('수정된 접수 내역이 없습니다.');
+}
           }
 
           if(!isAdmin()||
