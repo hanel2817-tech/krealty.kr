@@ -1314,7 +1314,7 @@ async function load(){
 if(!updated){
   throw Error('수정된 접수 내역이 없습니다.');
 }
-          }
+          
 
           if(!isAdmin()||
             saveVersion!==authVersion)return;
