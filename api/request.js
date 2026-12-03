@@ -153,11 +153,14 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       ok: true
     });
+  } catch (error) {
+    console.error('Customer request failed:', {
+      name: error.name,
+      message: error.message
+    });
 
-  } catch {
     return res.status(500).json({
       error: '접수 처리 오류입니다. 전화로 문의해주세요.'
     });
   }
 };
-
